@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好眠聲音 Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, kind, bedtime — few hues, lots of air
+   IDEA: a bedside radio at night: soft layered sound waves under a moon
+   PICTURE: night sky with moon, layered wave lines (the mixed sounds), falling rain dots
+   COLOUR and TYPE: deep indigo night, moon cream text, soft lavender accent; Outfit + Noto Sans TC
+   LAYOUT: hero scene band, then contact card, FAQ, privacy policy, footer */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef0fa,#11132b);--panel:light-dark(#ffffff,#1a1d3d);--ink:light-dark(#1b1d3a,#ecebf7);
+  --muted:light-dark(#555a80,#a9abd0);--line:light-dark(#d6d9ee,#2b2f58);--accent:light-dark(#5b55d6,#b8b2ff);
+  --night:#151838;--night2:#262b63;--moon:#fff3cf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Outfit","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+header.hero{background:linear-gradient(180deg,var(--night) 0%,var(--night2) 100%);color:#f3f1ff;padding:0;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto;padding:18px max(5vw,16px) 0}
+.brand{font-weight:700;font-size:17px;letter-spacing:.01em}
+.lang{display:flex;gap:4px;background:#ffffff18;border-radius:999px;padding:4px}
+.lang button{font:inherit;font-size:14px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#e7e5ff;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--moon);color:#1b1d3a;font-weight:600}
+.lang button:focus-visible,.copy:focus-visible,summary:focus-visible{outline:3px solid #b8b2ff;outline-offset:2px}
+.heroin{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:end}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 14px;text-wrap:balance;font-weight:700}
+.lede{color:#cfcdf0;max-width:34em;margin:0 0 clamp(24px,4vw,48px)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px){.heroin{grid-template-columns:minmax(0,1fr)}.fig{min-height:220px;order:-1}.lede{margin-bottom:28px}}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:6px}
+.mail{font-size:clamp(19px,2.6vw,24px);font-weight:600;word-break:break-all;text-decoration:none}
+.copy{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.hint{color:var(--muted);font-size:15px;margin:14px 0 0}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:22px;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p,details ul{margin:0 0 16px;color:var(--muted)}details ul{padding-left:1.2em}
+.policy p,.policy li{color:var(--muted)}.policy h3{font-size:17px;margin:22px 0 6px;color:var(--ink)}
+.policy ul{padding-left:1.2em}
+.updated{font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 16px 40px}
+[data-l]{display:none}
+html[data-lang=zh] [data-l=zh],html[data-lang=en] [data-l=en]{display:revert}
+@media(prefers-reduced-motion:no-preference){.drop{animation:fall 5s linear infinite}.wv{animation:sway 9s ease-in-out infinite alternate}}
+@keyframes fall{from{transform:translateY(-30px);opacity:0}15%{opacity:.8}to{transform:translateY(150px);opacity:0}}
+@keyframes sway{to{transform:translateX(-40px)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top">
+    <div class="brand" id="brand">好眠聲音</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="b-zh" aria-pressed="true">中文</button>
+      <button type="button" id="b-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+  <div class="heroin">
+    <div>
+      <h1><span data-l="zh">需要幫忙嗎？</span><span data-l="en">Need a hand?</span></h1>
+      <p class="lede">
+        <span data-l="zh"><b class="nm"></b> 是一個助眠聲音 App：疊加雨聲、風扇、白噪音，還有用無聊語氣朗讀的人聲頻道。遇到問題或有建議，寫信給我就好。</span>
+        <span data-l="en"><b class="nm"></b> is a sleep sound app: layer rain, fans, white noise and calmly-read, deliberately boring voice channels. If something isn't working or you have an idea, just email me.</span>
+      </p>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+          <linearGradient id="w1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7d76e8"/><stop offset="1" stop-color="#3a3f8f"/></linearGradient>
+          <linearGradient id="w2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a55c4"/><stop offset="1" stop-color="#2a2e6e"/></linearGradient>
+          <linearGradient id="w3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b3f94"/><stop offset="1" stop-color="#1c2050"/></linearGradient>
+        </defs>
+        <g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="22" r="1"/><circle cx="210" cy="60" r="1.3"/><circle cx="300" cy="18" r="1"/><circle cx="470" cy="30" r="1.2"/><circle cx="250" cy="110" r=".9"/><circle cx="80" cy="120" r="1"/></g>
+        <circle cx="390" cy="78" r="70" fill="url(#glow)"/>
+        <circle cx="390" cy="78" r="34" fill="#fff3cf"/>
+        <circle cx="404" cy="68" r="30" fill="#262b63" opacity=".0"/>
+        <circle cx="380" cy="70" r="5" fill="#f0dfae"/><circle cx="398" cy="90" r="3.5" fill="#f0dfae"/>
+        <g fill="#b8b2ff">
+          <rect class="drop" x="60" y="60" width="2" height="10" rx="1" style="animation-delay:-1s"/>
+          <rect class="drop" x="150" y="40" width="2" height="10" rx="1" style="animation-delay:-3s"/>
+          <rect class="drop" x="230" y="70" width="2" height="10" rx="1" style="animation-delay:-2s"/>
+          <rect class="drop" x="300" y="50" width="2" height="10" rx="1" style="animation-delay:-4s"/>
+          <rect class="drop" x="110" y="90" width="2" height="10" rx="1" style="animation-delay:-.5s"/>
+        </g>
+        <g class="wv"><path d="M-20 190 Q 40 160 100 190 T 220 190 T 340 190 T 460 190 T 580 190 V 320 H -20 Z" fill="url(#w1)" opacity=".9"/></g>
+        <g class="wv" style="animation-duration:12s;animation-direction:alternate-reverse"><path d="M-40 225 Q 30 200 100 225 T 240 225 T 380 225 T 520 225 T 660 225 V 320 H -40 Z" fill="url(#w2)"/></g>
+        <g class="wv" style="animation-duration:15s"><path d="M-20 262 Q 60 244 140 262 T 300 262 T 460 262 T 620 262 V 320 H -20 Z" fill="url(#w3)"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band"><div class="wrap">
+    <div class="card">
+      <h2><span data-l="zh">聯絡我</span><span data-l="en">Contact</span></h2>
+      <div class="contact">
+        <a class="mail" href="mailto:bittyferrari@gmail.com">bittyferrari@gmail.com</a>
+        <button class="copy" type="button" id="copy"><span data-l="zh">複製 Email</span><span data-l="en">Copy email</span></button>
+      </div>
+      <p class="hint">
+        <span data-l="zh">來信時附上 iPhone／iPad 型號、iOS 版本和 App 版本（在 App 的「設定 › 關於」），我會比較快找到問題。通常幾天內回覆。</span>
+        <span data-l="en">Please include your iPhone/iPad model, iOS version and app version (in the app's Settings › About) so I can track the problem down faster. I usually reply within a few days.</span>
+      </p>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
+    <h2><span data-l="zh">常見問題</span><span data-l="en">FAQ</span></h2>
+    <div id="faq"></div>
+  </div></section>
+
+  <section class="band" id="privacy" style="padding-top:0"><div class="wrap">
+    <div class="card policy">
+      <h2><span data-l="zh">隱私權政策</span><span data-l="en">Privacy Policy</span></h2>
+      <p class="updated"><span data-l="zh">最後更新：2026 年 12 月 1 日</span><span data-l="en">Last updated: December 1, 2026</span></p>
+      <div data-l="zh">
+        <p><b class="nm"></b> 不收集、不儲存、也不分享你的任何個人資料。</p>
+        <h3>我們不收集的東西</h3>
+        <ul><li>不需要註冊或登入帳號</li><li>沒有廣告、沒有分析或追蹤工具</li><li>不使用麥克風、相機、位置或通訊錄</li><li>App 不會連上網路，所有聲音與文章都內建在 App 裡</li></ul>
+        <h3>存在你裝置上的資料</h3>
+        <p>你選的聲音、音量、定時和朗讀設定只會存在你自己的裝置上，讓 App 下次打開時記得。刪除 App 就會一併刪除。</p>
+        <h3>文字轉語音</h3>
+        <p>人聲頻道使用 iOS 內建的語音（AVSpeechSynthesizer），在裝置上直接朗讀，不會把文字傳到任何伺服器。</p>
+        <h3>兒童</h3>
+        <p>因為 App 完全不收集資料，所以也不會收集兒童的資料。</p>
+        <h3>變更與聯絡</h3>
+        <p>這份政策如果有變更，會更新在這個頁面。有任何問題請寫信到 bittyferrari@gmail.com。</p>
+      </div>
+      <div data-l="en">
+        <p><b class="nm"></b> does not collect, store or share any of your personal data.</p>
+        <h3>What we don't collect</h3>
+        <ul><li>No account or sign-in</li><li>No ads, analytics or tracking</li><li>No access to your microphone, camera, location or contacts</li><li>The app doesn't connect to the internet — all sounds and texts are built in</li></ul>
+        <h3>Data stored on your device</h3>
+        <p>Your selected sounds, volumes, timer and voice settings are saved only on your own device so the app remembers them. Deleting the app deletes them.</p>
+        <h3>Text-to-speech</h3>
+        <p>Voice channels use the speech voices built into iOS (AVSpeechSynthesizer) and are read on your device. No text is sent to any server.</p>
+        <h3>Children</h3>
+        <p>Because the app collects no data at all, it collects no data from children.</p>
+        <h3>Changes and contact</h3>
+        <p>Any changes to this policy will be posted on this page. Questions: bittyferrari@gmail.com.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <span data-l="zh">© 2026 Bitty Ferrari · 音效來自 Pixabay（Pixabay Content License）</span>
+  <span data-l="en">© 2026 Bitty Ferrari · Sound effects from Pixabay (Pixabay Content License)</span>
+</footer>
+
+<script>
+{
+  // ▼ App 名稱定案後改這裡就好 / Change the app name here
+  const NAME = { zh: "好眠聲音", en: "SleepNoise" };
+
+  const FAQ = [
+    { zh: ["關掉螢幕或切到別的 App 會停嗎？", "不會。鎖定螢幕或切到其他 App 都會繼續播放，可以在鎖定畫面或控制中心暫停、停止。"],
+      en: ["Does it keep playing with the screen off?", "Yes. Sound keeps playing when the screen is locked or you switch apps. Pause or stop from the Lock Screen or Control Center."] },
+    { zh: ["朗讀的聲音聽起來很像機器人，怎麼辦？", "到 iPhone「設定 › 輔助使用 › 朗讀內容 › 聲音」，選你的語言，下載標示「加強版」或「高音質」的語音（免費）。回到 App 的「語言・音色・語速」選那個語音（標 ★ 的）就會自然很多。"],
+      en: ["The voice sounds robotic. Can I improve it?", "Go to Settings › Accessibility › Spoken Content › Voices on your iPhone, pick your language and download an \"Enhanced\" or \"Premium\" voice (free). Then choose it (marked ★) in the app's voice settings."] },
+    { zh: ["App 說找不到某個語言的語音", "代表這台裝置還沒有那個語言的語音。照上一題的路徑下載該語言的任一語音即可。"],
+      en: ["The app says a voice is missing", "Your device doesn't have a voice for that language yet. Download any voice for it using the path in the previous answer."] },
+    { zh: ["定時結束時會突然停掉嗎？", "不會。結束前音量會慢慢淡出，避免因為突然安靜而醒來。也可以選「不限時」一直播放到早上。"],
+      en: ["Does the timer cut off abruptly?", "No. The volume fades out gently before it stops, so the sudden silence doesn't wake you. You can also choose no time limit and play all night."] },
+    { zh: ["接完電話後聲音沒了", "來電結束後 App 會自動繼續播放。如果沒有，打開 App 按一下播放即可；也歡迎寫信告訴我你的機型和 iOS 版本。"],
+      en: ["Sound didn't come back after a call", "The app resumes automatically after a call ends. If it doesn't, open the app and tap play — and please email me your device model and iOS version."] },
+    { zh: ["怎麼改 App 的介面語言？", "介面語言跟隨 iPhone 的設定。想讓這個 App 單獨用別的語言，到 iPhone「設定」裡這個 App 的頁面選「語言」。朗讀的語言可以在 App 的朗讀設定另外選。"],
+      en: ["How do I change the app's language?", "The app follows your iPhone's language. To use a different language just for this app, open the app's page in the iPhone Settings app and choose Language. The reading language is set separately in the app's voice settings."] },
+    { zh: ["需要網路或付費嗎？", "不需要網路，所有聲音都內建在 App 裡。沒有廣告，也不用註冊帳號。"],
+      en: ["Does it need internet or an account?", "No internet needed — all sounds are built in. No ads and no account."] }
+  ];
+
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+  document.getElementById("faq").innerHTML = FAQ.map(f =>
+    ["zh","en"].map(l => `<details data-l="${l}"><summary>${esc(f[l][0])}</summary><p>${esc(f[l][1])}</p></details>`).join("")
+  ).join("");
+
+  const root = document.documentElement;
+  function setLang(l) {
+    root.dataset.lang = l;
+    root.lang = l === "zh" ? "zh-Hant" : "en";
+    document.getElementById("b-zh").setAttribute("aria-pressed", l === "zh");
+    document.getElementById("b-en").setAttribute("aria-pressed", l === "en");
+    document.getElementById("brand").textContent = NAME[l];
+    document.title = NAME[l] + (l === "zh" ? " 支援" : " Support");
+    for (const el of document.querySelectorAll(".nm")) el.textContent = NAME[el.closest("[data-l]")?.dataset.l || l];
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  setLang(saved || (/^zh/i.test(navigator.language || "") ? "zh" : "en"));
+  document.getElementById("b-zh").addEventListener("click", () => setLang("zh"));
+  document.getElementById("b-en").addEventListener("click", () => setLang("en"));
+
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("bittyferrari@gmail.com");
+      btn.innerHTML = root.dataset.lang === "zh" ? "已複製 ✓" : "Copied ✓";
+    } catch (e) {
+      btn.innerHTML = root.dataset.lang === "zh" ? "請手動複製" : "Please copy manually";
+    }
+  });
+}
+</script>
+</body>
+</html>
