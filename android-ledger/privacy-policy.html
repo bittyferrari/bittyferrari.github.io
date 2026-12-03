@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雲端記帳 隱私權政策 / Cloud Ledger Privacy Policy</title>
+<style>
+  :root { --fg:#1f2933; --muted:#5f6b7a; --bg:#ffffff; --line:#e3e8ee; --accent:#1e6fd9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e6eaf0; --muted:#9aa5b4; --bg:#14181d; --line:#2a313a; --accent:#6aa8ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.75 -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  nav { display:flex; gap:12px; margin-bottom:28px; }
+  nav a { color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 14px; font-size:14px; }
+  h1 { font-size: 28px; line-height:1.3; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 32px 0 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+  section.lang + section.lang { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }
+  ul { padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  code { font-size: 0.92em; background: var(--line); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#zh">繁體中文</a><a href="#en">English</a></nav>
+
+<section class="lang" id="zh" lang="zh-Hant">
+  <h1>雲端記帳 隱私權政策</h1>
+  <p class="meta">生效日期：2026 年 12 月 3 日　・　App 套件名稱：<code>com.bittyferrari.driveledger</code></p>
+
+  <p>「雲端記帳」（以下稱「本 App」）是一款把記帳資料存放在您自己 Google 雲端硬碟中的 Android 記帳工具。本政策說明本 App 會存取哪些資料、如何使用，以及您可以如何控制這些資料。</p>
+
+  <h2>1. 重點摘要</h2>
+  <ul>
+    <li>本 App <strong>沒有自己的伺服器</strong>，開發者無法看到、收集或取得您的任何記帳資料。</li>
+    <li>您的記帳資料只存放在兩個地方：<strong>您自己的 Google 雲端硬碟</strong>，以及<strong>您手機上本 App 的私有儲存空間</strong>。</li>
+    <li>本 App 不含廣告、不含分析或追蹤工具，不會出售或分享您的資料給任何第三方。</li>
+  </ul>
+
+  <h2>2. 存取的 Google 使用者資料</h2>
+  <p>當您按下「連線 Google」並同意授權後，本 App 會透過 Google 的授權服務取得以下權限：</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive.file</code>：只能存取<strong>由本 App 建立</strong>或您主動與本 App 共用的檔案。本 App <strong>無法</strong>讀取您雲端硬碟中的其他檔案。</li>
+  </ul>
+  <p>本 App 使用此權限僅用於：</p>
+  <ul>
+    <li>在您的雲端硬碟中建立一份名為「雲端記帳」的 Google 試算表，並以本 App 專屬的私有檔案屬性辨識它；</li>
+    <li>在該試算表中讀取、新增、修改與清除您的記帳紀錄（日期、名稱、金額、收支類型、分類、付款方式、備註及自動產生的 ID）。</li>
+  </ul>
+  <p>存取權杖（access token）只保留在 App 執行期間的記憶體中，不會寫入手機儲存空間，也不會傳送給開發者。</p>
+
+  <h2>3. 存放在手機上的資料</h2>
+  <ul>
+    <li><strong>離線快取</strong>：最後一次從試算表載入的紀錄，用於沒網路時顯示。</li>
+    <li><strong>待同步紀錄</strong>：離線時新增、尚未上傳到試算表的紀錄。上傳成功後即自動移除。</li>
+    <li><strong>介面設定</strong>：語言、外觀（淺色／深色）與顏色主題。</li>
+  </ul>
+  <p>以上資料都存放在本 App 的私有儲存空間，其他 App 無法存取；本 App 也已停用 Android 自動備份，這些資料不會被上傳到 Google 備份服務。解除安裝本 App 時，這些資料會一併刪除。</p>
+
+  <h2>4. 背景同步</h2>
+  <p>若有尚未同步的紀錄，本 App 會在連上網路後於背景將其上傳到您的試算表（即使 App 已關閉）。背景同步只會與 Google 雲端硬碟及 Google 試算表 API 通訊，不會連線到其他服務。</p>
+
+  <h2>5. 資料傳輸與安全</h2>
+  <p>所有網路通訊都只連線至 Google 的 API（<code>googleapis.com</code>），並一律使用加密的 HTTPS 連線；本 App 禁止任何未加密的網路流量。</p>
+
+  <h2>6. 分享與揭露</h2>
+  <p>開發者不會收集、出售、出租、交換或以任何方式分享您的資料。您的資料只在您的裝置與您的 Google 帳號之間傳輸，並受 <a href="https://policies.google.com/privacy" rel="noopener">Google 隱私權政策</a> 規範。</p>
+
+  <h2>7. Google API 服務使用者資料政策</h2>
+  <p>本 App 使用及傳輸從 Google API 取得的資訊時，皆遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>，包括其中的「有限使用（Limited Use）」規定。本 App 不會將 Google 使用者資料用於廣告，也不會用於開發、改良或訓練一般化的人工智慧或機器學習模型。</p>
+
+  <h2>8. 您的控制權</h2>
+  <ul>
+    <li><strong>查看或修改資料</strong>：可直接在 App 中操作，或在 Google 雲端硬碟中開啟「雲端記帳」試算表。</li>
+    <li><strong>刪除雲端資料</strong>：在 Google 雲端硬碟刪除該試算表即可。</li>
+    <li><strong>刪除手機上的資料</strong>：解除安裝本 App，或在 Android 設定中清除本 App 的儲存空間。</li>
+    <li><strong>撤銷授權</strong>：前往 <a href="https://myaccount.google.com/permissions" rel="noopener">Google 帳戶 &gt; 第三方應用程式和服務</a> 移除本 App 的存取權。撤銷後本 App 將無法再存取您的試算表。</li>
+  </ul>
+
+  <h2>9. 兒童隱私</h2>
+  <p>本 App 並非以兒童為對象設計，也不會刻意收集任何兒童的個人資料。</p>
+
+  <h2>10. 政策變更</h2>
+  <p>若本政策有所變更，將更新本頁內容與上方的生效日期。若變更涉及資料使用方式，會在 App 中另行告知。</p>
+
+  <h2>11. 聯絡方式</h2>
+  <p>如對本政策有任何疑問，請來信：<a href="mailto:bittyferrari@gmail.com">bittyferrari@gmail.com</a></p>
+</section>
+
+<section class="lang" id="en" lang="en">
+  <h1>Cloud Ledger Privacy Policy</h1>
+  <p class="meta">Effective date: December 3, 2026 · Package name: <code>com.bittyferrari.driveledger</code></p>
+
+  <p>Cloud Ledger ("the App") is an Android expense-tracking app that stores your records in your own Google Drive. This policy explains what data the App accesses, how it is used, and how you can control it.</p>
+
+  <h2>1. Summary</h2>
+  <ul>
+    <li>The App has <strong>no server of its own</strong>. The developer cannot see, collect, or receive any of your ledger data.</li>
+    <li>Your data is stored only in <strong>your own Google Drive</strong> and in the <strong>App's private storage on your device</strong>.</li>
+    <li>The App contains no ads, analytics, or tracking SDKs, and never sells or shares your data with third parties.</li>
+  </ul>
+
+  <h2>2. Google user data accessed</h2>
+  <p>When you tap "Connect Google" and grant consent, the App requests the following scope through Google's authorization service:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/drive.file</code>: access only to files <strong>created by the App</strong> or that you explicitly open or share with the App. The App <strong>cannot</strong> read any other files in your Drive.</li>
+  </ul>
+  <p>This access is used solely to:</p>
+  <ul>
+    <li>create one Google Sheets spreadsheet named "雲端記帳" in your Drive and identify it with an App-private file property;</li>
+    <li>read, add, edit, and clear your ledger records in that spreadsheet (date, name, amount, income/expense type, category, payment method, note, and an automatically generated ID).</li>
+  </ul>
+  <p>The access token is kept in memory only while the App is running. It is never written to device storage and never sent to the developer.</p>
+
+  <h2>3. Data stored on your device</h2>
+  <ul>
+    <li><strong>Offline cache</strong>: the records last loaded from your spreadsheet, shown when you are offline.</li>
+    <li><strong>Pending records</strong>: records added offline that have not yet been uploaded. They are removed once uploaded.</li>
+    <li><strong>Display settings</strong>: language, light/dark appearance, and color theme.</li>
+  </ul>
+  <p>This data is kept in the App's private storage, which other apps cannot access. Android auto-backup is disabled, so this data is not uploaded to Google's backup service. Uninstalling the App deletes it.</p>
+
+  <h2>4. Background sync</h2>
+  <p>If there are pending records, the App uploads them to your spreadsheet in the background once a network connection is available, even when the App is closed. Background sync communicates only with the Google Drive and Google Sheets APIs.</p>
+
+  <h2>5. Data transmission and security</h2>
+  <p>All network traffic goes only to Google APIs (<code>googleapis.com</code>) over encrypted HTTPS. Unencrypted (cleartext) traffic is disabled in the App.</p>
+
+  <h2>6. Sharing and disclosure</h2>
+  <p>The developer does not collect, sell, rent, trade, or otherwise share your data. Your data moves only between your device and your Google account, and is governed by the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+
+  <h2>7. Google API Services User Data Policy</h2>
+  <p>The App's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Google user data is never used for advertising, and is never used to develop, improve, or train generalized AI or machine-learning models.</p>
+
+  <h2>8. Your choices</h2>
+  <ul>
+    <li><strong>View or edit your data</strong> in the App, or open the "雲端記帳" spreadsheet in Google Drive.</li>
+    <li><strong>Delete cloud data</strong> by deleting that spreadsheet from Google Drive.</li>
+    <li><strong>Delete on-device data</strong> by uninstalling the App or clearing its storage in Android Settings.</li>
+    <li><strong>Revoke access</strong> at <a href="https://myaccount.google.com/permissions" rel="noopener">Google Account &gt; Third-party apps &amp; services</a>. After revoking, the App can no longer access your spreadsheet.</li>
+  </ul>
+
+  <h2>9. Children's privacy</h2>
+  <p>The App is not directed at children and does not knowingly collect personal information from children.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If this policy changes, this page and the effective date above will be updated. Changes affecting how data is used will also be announced in the App.</p>
+
+  <h2>11. Contact</h2>
+  <p>Questions about this policy: <a href="mailto:bittyferrari@gmail.com">bittyferrari@gmail.com</a></p>
+</section>
+</main>
+</body>
+</html>
