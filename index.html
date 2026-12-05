@@ -154,6 +154,10 @@ section.blk{padding:110px 0 40px}
 .card .pkg{font-family:var(--mono);color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .card .pp{display:inline-flex;align-items:center;gap:6px;color:var(--fg);flex:none}
 .card .pp svg{width:14px;height:14px;transition:transform .25s}
+.card .links{display:inline-flex;align-items:center;gap:14px;flex:none}
+.card .store{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hue) 45%,transparent);color:var(--hue);cursor:pointer;transition:background .2s}
+.card .store:hover,.card .store:focus-visible{background:color-mix(in srgb,var(--hue) 18%,transparent);outline:none}
+.card .store svg{width:12px;height:12px}
 .card:hover .pp svg{transform:translate(3px,-3px)}
 .icon.img{background:none;border:0;overflow:hidden}
 .icon.img img{width:100%;height:100%;display:block}
@@ -408,64 +412,76 @@ const apps = [
  {n:'Hayabubusa',img:'hayabubusa/img/icon-256.png',c:'#ffb020',p:'macOS · Win',t:'media mac win',pkg:'macOS 11+ · Windows 10 / 11 · Open source',u:'hayabubusa/',link:'more',
   s:{zh:'點了就開的輕量看圖程式',en:'An image viewer that opens instantly',ja:'クリックで即開く軽量ビューア',ko:'클릭하면 바로 열리는 이미지 뷰어'},
   d:{zh:'Rust 寫的輕量快速看圖程式：點圖秒開、按 Enter 在單圖與縮圖之間切換、漫畫模式一路往下捲。免費、開源。',en:'A lightweight, fast image viewer written in Rust: opens in an instant, Enter toggles single image and thumbnails, and a manga mode scrolls straight down. Free and open source.',ja:'Rust 製の軽量・高速な画像ビューア。一瞬で開き、Enter で単一表示とサムネイルを切り替え、マンガモードで縦にスクロール。無料・オープンソース。',ko:'Rust로 만든 가볍고 빠른 이미지 뷰어. 즉시 열리고, Enter로 단일 이미지와 썸네일 전환, 만화 모드로 쭉 스크롤. 무료·오픈 소스.'}},
- {n:'Bluetooth Keyboard & Mouse',i:'combo',c:'#7c5cff',p:'Android',t:'bluetooth android',pkg:'com.bittyferrari.bluetooth_combo',u:'android-bluetooth-combo/privacy-policy.html',
+ {n:'Bluetooth Keyboard & Mouse',img:'android-bluetooth-combo/img/icon-256.png',i:'combo',c:'#7c5cff',p:'Android',t:'bluetooth android',pkg:'com.bittyferrari.bluetooth_combo',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.bluetooth_combo',u:'android-bluetooth-combo/privacy-policy.html',
   s:{zh:'藍牙鍵盤＋滑鼠',en:'Keyboard + touchpad in one',ja:'Bluetooth キーボード＋マウス',ko:'블루투스 키보드＋마우스'},
   d:{zh:'把手機變成二合一藍牙鍵盤與觸控板，一台就能控制電腦、平板或電視。',en:'Turn your phone into a 2-in-1 Bluetooth keyboard and touchpad for your PC, tablet or TV.',ja:'スマホを Bluetooth キーボードとタッチパッドの 2in1 に。PC・タブレット・テレビを操作。',ko:'휴대폰을 블루투스 키보드와 터치패드 2in1으로. PC, 태블릿, TV를 한 번에 제어하세요.'}},
- {n:'Bluetooth MultiLayout Keyboard',i:'keyboard',c:'#00e0ff',p:'Android',t:'bluetooth android',pkg:'Bluetooth HID · local only',u:'android-bluetooth-keyboard/privacy-policy.html',
+ {n:'Bluetooth MultiLayout Keyboard',img:'android-bluetooth-keyboard/img/icon-256.png',i:'keyboard',c:'#00e0ff',p:'Android',t:'bluetooth android',pkg:'Bluetooth HID · local only',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.bluetooth_multilayout_keyboard',u:'android-bluetooth-keyboard/privacy-policy.html',
   s:{zh:'多語系藍牙鍵盤',en:'Multi-layout wireless keyboard',ja:'マルチレイアウト キーボード',ko:'다국어 블루투스 키보드'},
   d:{zh:'支援多種鍵盤配置，手機直接變成外接藍牙鍵盤。',en:'Use your phone as a wireless Bluetooth keyboard, with support for many keyboard layouts.',ja:'多数のキーボード配列に対応。スマホをそのままワイヤレスキーボードに。',ko:'다양한 키보드 레이아웃 지원. 휴대폰을 무선 키보드로 사용하세요.'}},
- {n:'Bluetooth Mouse',i:'mouse',c:'#3d8bff',p:'Android',t:'bluetooth android',pkg:'Bluetooth HID · local only',u:'android-bluetooth-mouse/privacy-policy.html',
+ {n:'Bluetooth Mouse',img:'android-bluetooth-mouse/img/icon-256.png',i:'mouse',c:'#3d8bff',p:'Android',t:'bluetooth android',pkg:'Bluetooth HID · local only',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.bluetooth_mouse',u:'android-bluetooth-mouse/privacy-policy.html',
   s:{zh:'藍牙滑鼠',en:'Your phone as a trackpad',ja:'Bluetooth マウス',ko:'블루투스 마우스'},
   d:{zh:'手機螢幕變觸控板，隔空操控電腦游標、點擊與捲動。',en:'Turn your screen into a trackpad — move the cursor, click and scroll from the couch.',ja:'画面がタッチパッドに。カーソル移動・クリック・スクロールを離れた場所から。',ko:'화면이 터치패드로. 멀리서 커서 이동, 클릭, 스크롤까지.'}},
- {n:'FTP Server',i:'server',c:'#22d39a',p:'Android',t:'files android',pkg:'com.bitty.ftpserver',u:'android-ftp/privacy-policy.html',
+ {n:'FTP Server',img:'android-ftp/img/icon-256.png',i:'server',c:'#22d39a',p:'Android',t:'files android',pkg:'com.bittyferrari.ftpserver',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.ftpserver',u:'android-ftp/privacy-policy.html',
   s:{zh:'FTP 伺服器',en:'Pocket FTP server',ja:'FTP サーバー',ko:'FTP 서버'},
   d:{zh:'一鍵在手機上架起 FTP 伺服器，區網內用電腦直接存取手機檔案。',en:'One tap runs an FTP server on your phone, so any computer on your network can reach its files.',ja:'ワンタップでスマホを FTP サーバーに。LAN 内の PC からファイルに直接アクセス。',ko:'탭 한 번으로 휴대폰에 FTP 서버를 실행하고 같은 네트워크의 PC에서 파일에 접근하세요.'}},
- {n:'FTP Client',i:'client',c:'#a3e635',p:'Android',t:'files android',pkg:'com.bittyferrari.ftpclient',u:'android-ftp-client/privacy-policy.html',
+ {n:'FTP Client',img:'android-ftp-client/img/icon-256.png',i:'client',c:'#a3e635',p:'Android',t:'files android',pkg:'com.bittyferrari.ftpclient',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.ftpclient',u:'android-ftp-client/privacy-policy.html',
   s:{zh:'FTP 用戶端',en:'FTP client',ja:'FTP クライアント',ko:'FTP 클라이언트'},
   d:{zh:'連線到你自己的 FTP 伺服器，上傳、下載、管理遠端檔案。',en:'Connect to your own FTP servers to upload, download and manage remote files.',ja:'自分の FTP サーバーに接続して、アップロード・ダウンロード・ファイル管理。',ko:'내 FTP 서버에 연결해 업로드, 다운로드, 원격 파일 관리를 하세요.'}},
- {n:'HTTP Server',i:'web',c:'#14b8a6',p:'Android',t:'files android',pkg:'com.bittyferrari.http_server',u:'android-http-server/privacy-policy.html',
+ {n:'HTTP Server',img:'android-http-server/img/icon-256.png',i:'web',c:'#14b8a6',p:'Android',t:'files android',pkg:'com.bittyferrari.http_server',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.http_server',u:'android-http-server/privacy-policy.html',
   s:{zh:'手機變網頁伺服器',en:'Your phone as a web server',ja:'スマホを Web サーバーに',ko:'휴대폰을 웹 서버로'},
   d:{zh:'在區網內架起網頁伺服器，其他裝置用瀏覽器就能瀏覽、下載、上傳你選的資料夾，還能一起玩內建的網頁小遊戲。',en:'Runs a web server on your Wi-Fi: other devices browse, download and upload files in a folder you pick — and play the built-in browser games together.',ja:'Wi-Fi 内で Web サーバーを起動。他の端末からブラウザで選んだフォルダを閲覧・ダウンロード・アップロード。内蔵ブラウザゲームで一緒に遊べます。',ko:'Wi-Fi에서 웹 서버를 실행. 다른 기기가 브라우저로 선택한 폴더를 탐색·다운로드·업로드하고, 내장 브라우저 게임도 함께 즐겨요.'}},
- {n:'Foodroid',i:'music',c:'#34d399',p:'Android',t:'media android',pkg:'com.bittyferrari.foodroid',u:'android-foodroid/privacy-policy.html',
+ {n:'Foodroid',img:'android-foodroid/img/icon-256.png',i:'music',c:'#34d399',p:'Android',t:'media android',pkg:'com.bittyferrari.foodroid',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.foodroid',u:'android-foodroid/privacy-policy.html',
   s:{zh:'口袋裡的 foobar2000 風格播放器',en:'A foobar2000-style player in your pocket',ja:'ポケットの foobar2000 風プレーヤー',ko:'주머니 속 foobar2000 스타일 플레이어'},
   d:{zh:'選資料夾就播放本機音樂，讀取標籤與封面、星號資料夾、背景與鎖定畫面播放控制。沒有網路權限。',en:'Point it at your music folders and play: tags and cover art, starred folders, background playback and lock-screen controls. No internet permission at all.',ja:'フォルダを選んでローカル音楽を再生。タグとジャケット、スター付きフォルダ、バックグラウンド再生とロック画面操作。ネット権限なし。',ko:'폴더를 고르면 로컬 음악 재생. 태그와 앨범 아트, 별표 폴더, 백그라운드 재생과 잠금 화면 제어. 인터넷 권한 없음.'}},
- {n:'Hayabubusa',i:'image',c:'#ffb020',p:'Android',t:'media android',pkg:'com.bittyferrari.hayabubusa',u:'android-hayabubusa/privacy-policy.html',
+ {n:'Hayabubusa',img:'android-hayabubusa/img/icon-256.png',i:'image',c:'#ffb020',p:'Android',t:'media android',pkg:'com.bittyferrari.hayabubusa',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.hayabubusa',u:'android-hayabubusa/privacy-policy.html',
   s:{zh:'看圖與漫畫 · Android',en:'Image & manga viewer for Android',ja:'画像・マンガビューア · Android',ko:'이미지·만화 뷰어 · Android'},
   d:{zh:'Hayabubusa 的 Android 版：開啟你選的圖片資料夾，縮圖瀏覽、漫畫連續捲動，還會記住閱讀進度。',en:'Hayabubusa on Android: open image folders you pick, browse thumbnails, scroll manga continuously, and pick up where you left off.',ja:'Hayabubusa の Android 版。選んだ画像フォルダを開き、サムネイル表示、マンガを連続スクロール、読書位置も記憶。',ko:'Hayabubusa의 Android 버전. 선택한 이미지 폴더를 열고 썸네일 탐색, 만화 연속 스크롤, 읽던 위치도 기억해요.'}},
- {n:'Video Masker',i:'mask',c:'#ef4444',p:'Android',t:'media android',pkg:'com.bittyferrari.videomasker',u:'android-video-masker/privacy-policy.html',
+ {n:'Video Masker',img:'android-video-masker/img/icon-256.png',i:'mask',c:'#ef4444',p:'Android',t:'media android',pkg:'com.bittyferrari.videomasker',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.videomasker',u:'android-video-masker/privacy-policy.html',
   s:{zh:'影片遮蔽：自動打碼人臉與車牌',en:'Auto-blur faces and plates',ja:'顔とナンバーを自動モザイク',ko:'얼굴·번호판 자동 모자이크'},
   d:{zh:'自動偵測影片中的人臉與車牌並遮蔽，模型內建在 App 裡、全部在手機上運算，不需網路，也不會動到原始影片。',en:'Detects and masks faces and licence plates in your videos with an on-device model — no internet, and your original video is never touched.',ja:'動画内の顔とナンバープレートを自動検出してモザイク。モデルは端末内で動作、ネット不要、元の動画はそのまま。',ko:'동영상 속 얼굴과 번호판을 자동 감지해 가려요. 기기 내 모델로 처리, 인터넷 불필요, 원본은 그대로.'}},
  {n:'GPS HUD',i:'gps',c:'#ff9f1c',p:'Android',t:'media android',pkg:'com.bitty.gpshud',u:'android-gps-hud-editor/privacy-policy.html',
   s:{zh:'GPS 儀表疊加編輯器',en:'GPS overlay video editor',ja:'GPS オーバーレイ編集',ko:'GPS 오버레이 편집기'},
   d:{zh:'把 GPX 軌跡的速度、路線疊到行車／運動影片上，全部在裝置本機輸出。',en:'Overlay speed and route from GPX tracks onto your ride videos — rendered entirely on-device.',ja:'GPX の速度やルートを走行動画に重ねて書き出し。処理はすべて端末内で完結。',ko:'GPX 트랙의 속도와 경로를 주행 영상에 합성. 모든 처리는 기기 안에서.'}},
- {n:'PlayCut',i:'cut',c:'#2f7df6',p:'Android',t:'media android',pkg:'com.bittyferrari.playcut',u:'android-play-cut/privacy-policy.html',
+ {n:'PlayCut',img:'android-play-cut/img/icon-256.png',i:'cut',c:'#2f7df6',p:'Android',t:'media android',pkg:'com.bittyferrari.playcut',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.playcut',u:'android-play-cut/privacy-policy.html',
   s:{zh:'影片播放與剪輯',en:'Video player & cutter',ja:'動画プレーヤー＆カット',ko:'동영상 플레이어 & 컷 편집'},
   d:{zh:'插旗標逐格精準剪片段，智慧剪輯、裁成 1:1、9:16 匯出，全部在裝置本機完成。',en:'Flag frame-accurate cut points, then smart-cut or crop to 1:1 and 9:16 — all processed on-device.',ja:'フラグでフレーム単位に正確カット。スマートカットや 1:1・9:16 への切り抜きも端末内で完結。',ko:'플래그로 프레임 단위 정확한 컷 편집. 스마트 컷, 1:1·9:16 자르기까지 모두 기기 안에서.'}},
- {n:'SlideShow',i:'slides',c:'#ff5ca8',p:'Android',t:'media android',pkg:'com.bittyferrari.slideshow',u:'android-slideshow/privacy-policy.html',
+ {n:'SlideShow',img:'android-slideshow/img/icon-256.png',i:'slides',c:'#ff5ca8',p:'Android',t:'media android',pkg:'com.bittyferrari.slideshow',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.slideshow',u:'android-slideshow/privacy-policy.html',
   s:{zh:'幻燈片播放',en:'Photo slideshow',ja:'スライドショー',ko:'슬라이드쇼'},
   d:{zh:'選個資料夾就開始播放，簡單乾淨的相片幻燈片。',en:'Pick a folder and press play. A clean, simple photo slideshow.',ja:'フォルダを選ぶだけで再生開始。シンプルな写真スライドショー。',ko:'폴더를 고르면 바로 재생. 깔끔하고 단순한 사진 슬라이드쇼.'}},
- {n:'Japanese Slideshow',i:'ja',c:'#ff2d55',p:'Android',t:'media android',pkg:'com.bitty.jaslideshow',u:'android-japanese-slideshow/privacy-policy.html',
+ {n:'Japanese Slideshow',img:'android-japanese-slideshow/img/icon-256.png',i:'ja',c:'#ff2d55',p:'Android',t:'media android',pkg:'com.bittyferrari.japanese_slideshow',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.japanese_slideshow',u:'android-japanese-slideshow/privacy-policy.html',
   s:{zh:'日文幻燈片',en:'Learn Japanese, slide by slide',ja:'日本語スライドショー',ko:'일본어 슬라이드쇼'},
   d:{zh:'用幻燈片方式反覆瀏覽日文，零碎時間輕鬆學習。',en:'Flip through Japanese as a slideshow and learn in spare moments.',ja:'日本語をスライドショーで繰り返し表示。すき間時間に気軽に学習。',ko:'일본어를 슬라이드쇼로 반복 학습. 자투리 시간에 가볍게.'}},
- {n:'GPS Logger',i:'route',c:'#f59e0b',p:'Android',t:'tools android',pkg:'com.bittyferrari.gpslogger',u:'android-gps-logger/privacy-policy.html',
+ {n:'Sleep Noise',img:'android-sleep-noise/img/icon-256.png',c:'#6366f1',p:'Android',t:'media android',pkg:'com.bittyferrari.sleepnoise',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.sleepnoise',u:'android-sleep-noise/privacy-policy.html',
+  s:{zh:'好眠聲音：白噪音與人聲陪睡',en:'Sleep sounds & bedtime voice',ja:'安眠サウンドと読み上げ',ko:'수면 사운드와 낭독'},
+  d:{zh:'白噪音、自然聲加上定時關閉，還有用手機 TTS 朗讀內建文章的人聲陪睡頻道。不需網路權限，也不收集任何資料。',en:'White noise and nature sounds with a sleep timer, plus a voice channel that reads built-in stories with your phone\'s TTS. No internet permission, no data collected.',ja:'ホワイトノイズや自然音とスリープタイマー、スマホの TTS で内蔵の文章を読み上げる声のチャンネルも。ネット権限なし、データ収集なし。',ko:'화이트 노이즈·자연 소리와 타이머, 휴대폰 TTS로 내장 글을 읽어 주는 음성 채널까지. 인터넷 권한도, 데이터 수집도 없습니다.'}},
+ {n:'Word Slide',img:'android-word-slide/img/icon-256.png',c:'#f59e0b',p:'Android',t:'media android',pkg:'com.bittyferrari.wordslide',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.wordslide',u:'android-word-slide/privacy-policy.html',
+  s:{zh:'單字幻燈片',en:'Vocabulary, slide by slide',ja:'単語スライドショー',ko:'단어 슬라이드쇼'},
+  d:{zh:'單字一張張自動播放並朗讀，內建字庫與字典離線也能用，可調語言、速度與主題。沒有帳號、廣告與分析。',en:'Words play as an auto slideshow with speech; built-in word lists and dictionaries work offline, with adjustable languages, timing and themes. No accounts, ads or analytics.',ja:'単語を自動スライドショーで表示して読み上げ。内蔵の単語帳と辞書はオフラインで使え、言語・速度・テーマも調整可能。アカウント・広告・解析なし。',ko:'단어를 자동 슬라이드쇼로 보여 주고 읽어 줍니다. 내장 단어장과 사전은 오프라인에서도 동작하며 언어·속도·테마 조절 가능. 계정·광고·분석 없음.'}},
+ {n:'GPS Logger',img:'android-gps-logger/img/icon-256.png',i:'route',c:'#f59e0b',p:'Android',t:'tools android',pkg:'com.bittyferrari.gpslogger',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.gpslogger',u:'android-gps-logger/privacy-policy.html',
   s:{zh:'GPS 軌跡記錄',en:'Record tracks to GPX',ja:'GPS ログを GPX に記録',ko:'GPS 트랙을 GPX로 기록'},
   d:{zh:'按下開始就記錄軌跡，可從快速設定磚啟動、隨手標記航點，存成 .gpx 檔留在你手機裡。沒有網路權限。',en:'Press START (even from a Quick Settings tile) to record your track, MARK waypoints along the way, and save it as a .gpx file on your phone. No internet access.',ja:'START で軌跡を記録（クイック設定タイルからも）。MARK でウェイポイント、.gpx として端末に保存。ネット接続なし。',ko:'START로 트랙 기록(빠른 설정 타일에서도), MARK로 웨이포인트, .gpx 파일로 휴대폰에 저장. 인터넷 접근 없음.'}},
- {n:'HeatCheck',i:'thermo',c:'#f97316',p:'Android',t:'tools android',pkg:'com.bittyferrari.heatcheck',u:'android-heat-check/privacy-policy.html',
+ {n:'HeatCheck',img:'android-heat-check/img/icon-256.png',i:'thermo',c:'#f97316',p:'Android',t:'tools android',pkg:'com.bittyferrari.heatcheck',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.heatcheck',u:'android-heat-check/privacy-policy.html',
   s:{zh:'手機溫度與硬體監看',en:'Phone temperature & hardware monitor',ja:'スマホの温度とハードウェア監視',ko:'휴대폰 온도·하드웨어 모니터'},
   d:{zh:'即時看 CPU、GPU、電池溫度與核心時脈、記憶體用量，支援桌面小工具、子母畫面與浮動視窗。',en:'Live CPU, GPU and battery temperatures, core clocks and memory use — in a widget, picture-in-picture window or floating overlay.',ja:'CPU・GPU・バッテリー温度、コアクロック、メモリ使用量をリアルタイム表示。ウィジェット、PiP、フローティング表示に対応。',ko:'CPU·GPU·배터리 온도, 코어 클럭, 메모리 사용량을 실시간으로. 위젯, PIP, 플로팅 창 지원.'}},
- {n:'TRA Timetable',i:'train',c:'#0ea5e9',p:'Android',t:'tools android',pkg:'com.bittyferrari.taiwanrailway',u:'android-taiwanrailway/privacy-policy.html',
+ {n:'TRA Timetable',img:'android-taiwanrailway/img/icon-256.png',i:'train',c:'#0ea5e9',p:'Android',t:'tools android',pkg:'com.bittyferrari.taiwanrailway',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.taiwanrailway',u:'android-taiwanrailway/privacy-policy.html',
   s:{zh:'台鐵時刻表',en:'Taiwan Railway timetable',ja:'台湾鉄道の時刻表',ko:'대만 철도 시간표'},
   d:{zh:'用 TDX 公開資料查台鐵時刻，記住常用車站、支援轉乘查詢。非台鐵官方 App。',en:'Look up Taiwan Railway trains from TDX open data, with recent stations and transfer search. Not an official TRA app.',ja:'TDX のオープンデータで台湾鉄道の時刻を検索。よく使う駅を記憶、乗り換え検索にも対応。台鉄公式アプリではありません。',ko:'TDX 공개 데이터로 대만 철도 시간표 조회. 최근 역 기억, 환승 검색 지원. 대만철도 공식 앱이 아닙니다.'}},
- {n:'YoWeather',i:'weather',c:'#38bdf8',p:'Android',t:'tools android',pkg:'com.bittyferrari.yoweather',u:'android-weather/privacy-policy.html',
+ {n:'YoWeather',img:'android-weather/img/icon-256.png',i:'weather',c:'#38bdf8',p:'Android',t:'tools android',pkg:'com.bittyferrari.yoweather',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.yoweather',u:'android-weather/privacy-policy.html',
   s:{zh:'簡潔天氣與空氣品質',en:'Clean weather & air quality',ja:'シンプルな天気と大気質',ko:'깔끔한 날씨와 대기질'},
   d:{zh:'Open-Meteo 天氣預報與空氣品質、收藏地點、桌面小工具。定位可選，不授權也能手動搜尋城市。',en:'Open-Meteo forecasts and air quality, saved places and a home-screen widget. Location is optional — search for a city instead.',ja:'Open-Meteo の天気予報と大気質、お気に入り地点、ウィジェット。位置情報は任意、都市を検索しても使えます。',ko:'Open-Meteo 예보와 대기질, 즐겨찾기 장소, 홈 화면 위젯. 위치 권한은 선택, 도시 검색으로도 OK.'}},
- {n:'Game Host',i:'game',c:'#a855f7',p:'iOS',t:'tools ios',pkg:'iPhone · local Wi-Fi only',u:'ios-http-game/privacy-policy.html',
+ {n:'Cloud Ledger',img:'android-ledger/img/icon-256.png',c:'#fbbf24',p:'Android',t:'tools android',pkg:'com.bittyferrari.driveledger',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.driveledger',u:'android-ledger/privacy-policy.html',
+  s:{zh:'雲端記帳：存在你自己的雲端硬碟',en:'A ledger that lives in your Google Drive',ja:'自分の Google ドライブに保存する家計簿',ko:'내 Google 드라이브에 저장하는 가계부'},
+  d:{zh:'記帳資料存成你 Google 雲端硬碟裡的一份試算表，離線也能記、連網後自動同步。沒有自己的伺服器、沒有廣告與追蹤。',en:'Your entries live in a Google Sheet in your own Drive. Log offline and it syncs when you\'re back online. No servers of ours, no ads, no tracking.',ja:'記録は自分の Google ドライブのスプレッドシートに保存。オフラインでも記録でき、接続時に自動同期。独自サーバー・広告・トラッキングなし。',ko:'기록은 내 Google 드라이브의 스프레드시트에 저장됩니다. 오프라인에서도 기록하고 연결되면 자동 동기화. 자체 서버·광고·추적 없음.'}},
+ {n:'CamPeek',img:'android-cam-peek/img/icon-256.png',c:'#2dd4bf',p:'Android',t:'tools android',pkg:'com.bittyferrari.campeek',store:'https://play.google.com/store/apps/details?id=com.bittyferrari.campeek',u:'android-cam-peek/privacy-policy.html',
+  s:{zh:'用另一支手機遙控相機',en:'Remote camera control from a second phone',ja:'別のスマホでカメラを遠隔操作',ko:'다른 휴대폰으로 카메라 원격 제어'},
+  d:{zh:'在區網內用一支手機看到並點按另一支手機的相機畫面，遠遠就能開始、停止錄影。畫面只傳給你配對的裝置，不儲存也不上傳。',en:'See and tap another phone\'s camera screen over your local network, so you can start and stop recording from a distance. Frames go only to your paired device — never saved or uploaded.',ja:'LAN 内で別のスマホのカメラ画面を見てタップでき、離れた場所から録画の開始・停止が可能。画面はペアリングした端末にだけ送られ、保存もアップロードもされません。',ko:'로컬 네트워크에서 다른 휴대폰의 카메라 화면을 보고 탭해 멀리서 녹화를 시작·정지합니다. 화면은 페어링한 기기로만 전송되며 저장·업로드되지 않습니다.'}},
+ {n:'Game Host',img:'ios-http-game/img/icon-256.png',i:'game',c:'#a855f7',p:'iOS',t:'tools ios',pkg:'iPhone · local Wi-Fi only',u:'ios-http-game/privacy-policy.html',
   s:{zh:'iPhone 變區網遊戲主機',en:'Host party games from your iPhone',ja:'iPhone で LAN パーティーゲーム',ko:'iPhone으로 로컬 파티 게임'},
   d:{zh:'把 iPhone 變成區網小伺服器，朋友在同一個 Wi-Fi 或個人熱點用瀏覽器加入，你在 App 裡一起玩。',en:'Turns your iPhone into a tiny server on your Wi-Fi: friends join from a browser on the same network or your hotspot, and you play in the app.',ja:'iPhone を LAN 内の小さなサーバーに。友だちは同じ Wi-Fi やテザリングからブラウザで参加、あなたはアプリで遊べます。',ko:'iPhone을 Wi-Fi 속 작은 서버로. 친구는 같은 네트워크나 핫스팟에서 브라우저로 참여하고, 나는 앱에서 플레이.'}},
  {n:'SlideShow',img:'ios-slideshow/img/icon-256.png',c:'#ff5ca8',p:'iOS',t:'media ios',pkg:'iPhone · iPad',u:'ios-slideshow/privacy-policy.html',
   s:{zh:'幻燈片播放 · iOS',en:'Photo slideshow for iOS',ja:'スライドショー · iOS',ko:'슬라이드쇼 · iOS'},
   d:{zh:'SlideShow 的 iPhone / iPad 版本，選好相片就開始播放。',en:'SlideShow for iPhone and iPad — pick your photos and press play.',ja:'SlideShow の iPhone / iPad 版。写真を選んで再生するだけ。',ko:'SlideShow의 iPhone / iPad 버전. 사진을 고르고 재생만 하세요.'}},
- {n:'Japanese Slideshow',i:'ja',c:'#ff2d55',p:'iOS',t:'media ios',pkg:'com.bittyferrari.japanese-slideshow',u:'ios-japanese-slideshow/privacy-policy.html',
+ {n:'Japanese Slideshow',img:'ios-japanese-slideshow/img/icon-256.png',i:'ja',c:'#ff2d55',p:'iOS',t:'media ios',pkg:'com.bittyferrari.japanese-slideshow',u:'ios-japanese-slideshow/privacy-policy.html',
   s:{zh:'日文幻燈片 · iOS',en:'Japanese Slideshow for iOS',ja:'日本語スライドショー · iOS',ko:'일본어 슬라이드쇼 · iOS'},
   d:{zh:'iPhone / iPad 版本，隨時隨地複習日文。',en:'The iPhone & iPad edition — review Japanese anywhere.',ja:'iPhone / iPad 版。いつでもどこでも復習。',ko:'iPhone / iPad 버전. 언제 어디서나 복습하세요.'}},
 ];
@@ -534,7 +550,7 @@ function renderCards(animate){
         <div class="top"><div class="icon ${a.img?'img':''}">${a.img?`<img src="${a.img}" alt="">`:ico[a.i]}</div><div class="plat"><span>${a.p}</span></div></div>
         <h3>${esc(a.n)}</h3><div class="zh">${a.s[lang]}</div>
         <p>${a.d[lang]}</p>
-        <div class="foot"><span class="pkg">${a.pkg}</span><span class="pp">${T(a.link||'pp')} ${arrow}</span></div>
+        <div class="foot"><span class="pkg">${a.pkg}</span><span class="links">${a.store?`<span class="store" role="link" tabindex="0" data-href="${a.store}">Google Play ${arrow}</span>`:''}<span class="pp">${T(a.link||'pp')} ${arrow}</span></span></div>
         <div class="num">${String(k+1).padStart(2,'0')}</div>
       </a>`).join('');
     bindCards();
@@ -542,6 +558,10 @@ function renderCards(animate){
   };
   if(animate){g.style.transition='opacity .2s';g.style.opacity=0;setTimeout(()=>{build();g.style.opacity=1},200)} else build();
 }
+function openStore(e){const st=e.target.closest('.store');if(!st)return false;e.preventDefault();e.stopPropagation();window.open(st.dataset.href,'_blank','noopener');return true}
+$('#grid').addEventListener('click',openStore);
+$('#grid').addEventListener('auxclick',e=>{if(e.button===1)openStore(e)});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openStore(e)});
 function bindCards(){
   $$('.card').forEach(c=>{
     c.addEventListener('pointermove',e=>{
