@@ -154,10 +154,6 @@ section.blk{padding:110px 0 40px}
 .card .pkg{font-family:var(--mono);color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .card .pp{display:inline-flex;align-items:center;gap:6px;color:var(--fg);flex:none}
 .card .pp svg{width:14px;height:14px;transition:transform .25s}
-.card .links{display:inline-flex;align-items:center;gap:14px;flex:none}
-.card .store{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hue) 45%,transparent);color:var(--hue);cursor:pointer;transition:background .2s}
-.card .store:hover,.card .store:focus-visible{background:color-mix(in srgb,var(--hue) 18%,transparent);outline:none}
-.card .store svg{width:12px;height:12px}
 .card:hover .pp svg{transform:translate(3px,-3px)}
 .icon.img{background:none;border:0;overflow:hidden}
 .icon.img img{width:100%;height:100%;display:block}
@@ -545,12 +541,12 @@ function renderCards(animate){
   const g=$('#grid');
   const build=()=>{
     g.innerHTML=apps.map((a,k)=>`
-      <a class="card ${a.feat?'feat':''} ${cardsShown?'reveal in':'reveal'} ${filter!=='all'&&!a.t.split(' ').includes(filter)?'hide':''}" href="${a.u}" data-t="${a.t}" style="--hue:${a.c}">
+      <a class="card ${a.feat?'feat':''} ${cardsShown?'reveal in':'reveal'} ${filter!=='all'&&!a.t.split(' ').includes(filter)?'hide':''}" href="${a.store||a.u}" data-t="${a.t}" style="--hue:${a.c}"${a.store?' target="_blank" rel="noopener"':''}>
         ${a.shot?`<div class="shot"><img src="${a.shot}" alt="" loading="lazy"></div>`:''}
         <div class="top"><div class="icon ${a.img?'img':''}">${a.img?`<img src="${a.img}" alt="">`:ico[a.i]}</div><div class="plat"><span>${a.p}</span></div></div>
         <h3>${esc(a.n)}</h3><div class="zh">${a.s[lang]}</div>
         <p>${a.d[lang]}</p>
-        <div class="foot"><span class="pkg">${a.pkg}</span><span class="links">${a.store?`<span class="store" role="link" tabindex="0" data-href="${a.store}">Google Play ${arrow}</span>`:''}<span class="pp">${T(a.link||'pp')} ${arrow}</span></span></div>
+        <div class="foot"><span class="pkg">${a.pkg}</span><span class="pp">${a.store?'Google Play':T(a.link||'pp')} ${arrow}</span></div>
         <div class="num">${String(k+1).padStart(2,'0')}</div>
       </a>`).join('');
     bindCards();
@@ -558,10 +554,6 @@ function renderCards(animate){
   };
   if(animate){g.style.transition='opacity .2s';g.style.opacity=0;setTimeout(()=>{build();g.style.opacity=1},200)} else build();
 }
-function openStore(e){const st=e.target.closest('.store');if(!st)return false;e.preventDefault();e.stopPropagation();window.open(st.dataset.href,'_blank','noopener');return true}
-$('#grid').addEventListener('click',openStore);
-$('#grid').addEventListener('auxclick',e=>{if(e.button===1)openStore(e)});
-$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openStore(e)});
 function bindCards(){
   $$('.card').forEach(c=>{
     c.addEventListener('pointermove',e=>{
@@ -671,7 +663,7 @@ const cmds={
   help:()=>tp(`<span class="k">help</span>      this list\n<span class="k">whoami</span>    about me\n<span class="k">apps</span>      list apps\n<span class="k">open</span> &lt;n&gt;  open app n's privacy policy\n<span class="k">lang</span> &lt;x&gt;  zh | en | ja | ko\n<span class="k">privacy</span>   data report\n<span class="k">date</span>      current time\n<span class="k">clear</span>     clear screen`),
   whoami:()=>tp(esc(T('whoami'))),
   apps:()=>tp(apps.map((a,i)=>`<span class="d">${String(i+1).padStart(2,'0')}</span>  <span style="color:${a.c}">●</span> ${esc(a.n).padEnd(31)} <span class="d">${a.p}</span>`).join('\n')),
-  open:(n)=>{const a=apps[(+n||0)-1];if(!a)return tp('usage: open 1-'+apps.length,'d');tp(`opening ${esc(a.n)} ...`,'d');setTimeout(()=>location.href=a.u,500)},
+  open:(n)=>{const a=apps[(+n||0)-1];if(!a)return tp('usage: open 1-'+apps.length,'d');tp(`opening ${esc(a.n)} ...`,'d');setTimeout(()=>a.store?window.open(a.store,'_blank','noopener'):location.href=a.u,500)},
   lang:(l)=>{if(!L[l])return tp('usage: lang zh | en | ja | ko','d');setLang(l);tp(`language → ${L[l].label}`,'d')},
   privacy:()=>tp('trackers ........ <span class="k">0</span>\naccounts ........ <span class="k">0</span>\nservers ......... <span class="k">0</span>\nyour data ....... <span class="p">stays on your device ✓</span>'),
   date:()=>tp(new Date().toString(),'d'),
