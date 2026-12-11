@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-Hant" data-l="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyFTP — FileZilla 風格的 FTP / SFTP 用戶端</title>
+<meta name="description" content="FlyFTP：FileZilla 風格的 Windows FTP / FTPS / SFTP 用戶端。多分頁連線、拖放傳輸、背景傳輸佇列、內建 SSH 終端機、20 種主題。A FileZilla-style FTP / FTPS / SFTP client for Windows with a built-in SSH terminal.">
+<meta property="og:title" content="FlyFTP">
+<meta property="og:description" content="A FileZilla-style FTP / FTPS / SFTP client for Windows — connection tabs, drag-and-drop transfers, a background queue and a built-in SSH terminal. Free.">
+<meta property="og:image" content="https://bittyferrari.github.io/flyftp/img/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-256.png">
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --ink:#111622; --muted:#5d6678; --line:#e0e5ee;
+  --brand:#1f7bff; --brand2:#ff9a1f;
+  --hero1:#050b1c; --hero2:#0b1a3d;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0e17; --card:#121826; --ink:#eef2f8; --muted:#9aa4b6; --line:#232c3d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI","Microsoft JhengHei UI","Microsoft JhengHei","Yu Gothic UI","PingFang TC","Noto Sans TC",Roboto,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+html[data-l="zh"] .en{display:none!important}
+html[data-l="en"] .zh{display:none!important}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);
+  background:rgba(5,11,28,.78);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand img{width:32px;height:32px}
+.nav nav{display:flex;gap:18px;margin-left:auto;font-size:14px}
+.nav nav a{text-decoration:none;opacity:.8}
+.nav nav a:hover{opacity:1}
+.lang{white-space:nowrap;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.nav .dl{background:#fff;color:#08142e;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (max-width:820px){.nav nav{display:none}.nav .lang{margin-left:auto}}
+
+/* hero */
+.hero{color:#fff;background:
+  radial-gradient(900px 520px at 14% 6%,rgba(40,130,255,.38),transparent 60%),
+  radial-gradient(760px 480px at 90% 22%,rgba(255,150,30,.22),transparent 60%),
+  linear-gradient(160deg,var(--hero1),var(--hero2));overflow:hidden}
+.hero .wrap{padding-top:72px;padding-bottom:0;text-align:center}
+.hero .appicon{width:104px;height:104px;margin:0 auto 18px;filter:drop-shadow(0 12px 30px rgba(20,110,255,.55))}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(90deg,#5ec8ff,#2f86ff,#ffa733);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,2.2vw,20px);max-width:740px;margin:0 auto 28px;opacity:.88}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:#fff;color:#08142e;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.meta{margin-top:16px;font-size:13px;opacity:.7}
+.meta span{margin:0 6px;white-space:nowrap}
+.shot{margin:48px auto 0;max-width:1000px;border-radius:14px 14px 0 0;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.shot .titlebar{display:flex;align-items:center;height:36px;padding-left:14px;background:#1b1f27;color:#aab2c0;font-size:12.5px;gap:8px;text-align:left}
+.shot .titlebar img{width:16px;height:16px}
+.shot .titlebar .t{flex:1}
+.shot .titlebar i{width:46px;display:grid;place-items:center;font-style:normal;height:100%}
+
+/* sections */
+section{padding:84px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .eyebrow{color:#6fb3ff}}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 14px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:720px;font-size:17px;margin:0 0 36px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .em{font-size:26px;line-height:1;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+
+.feature-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:64px}
+.feature-row:last-child{margin-bottom:0}
+.feature-row h3{font-size:24px;margin:0 0 10px}
+.feature-row p{color:var(--muted);margin:0 0 12px}
+.feature-row ul{margin:0;padding-left:20px;color:var(--muted)}
+.feature-row li{margin:6px 0}
+@media (max-width:860px){.feature-row{grid-template-columns:1fr}}
+
+/* terminal mock */
+.term{background:#0c1018;color:#d7dde8;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:hidden;font:13px/1.55 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+.term .bar{display:flex;gap:6px;padding:9px 12px;background:#161c28;color:#8c96a8;font-family:inherit;font-size:12px;align-items:center}
+.term .bar b{font-weight:600;color:#cfd6e3;background:#0c1018;border-radius:6px 6px 0 0;padding:3px 10px;margin-bottom:-9px}
+.term pre{margin:0;padding:14px 16px;white-space:pre;overflow:hidden}
+.term .g{color:#5fd38d}.term .b{color:#6fb3ff}.term .y{color:#ffb547}.term .m{color:#8c96a8}
+.term .cur{display:inline-block;width:8px;height:15px;background:#d7dde8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* queue mock */
+.queue{background:#121826;color:#dfe5ef;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:14px;font-size:13px}
+.queue .row{display:grid;grid-template-columns:18px 1fr 90px 62px;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+.queue .row:last-child{border-bottom:0}
+.queue .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.queue .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f86ff,#5ec8ff)}
+.queue .ok{color:#5fd38d}.queue .run{color:#6fb3ff}.queue .wait{color:#9aa4b6}
+.queue .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* themes */
+.themes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.theme{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);font-size:13px}
+.theme .sw{height:64px;position:relative}
+.theme .sw i{position:absolute;left:10px;right:10px;height:6px;border-radius:3px;opacity:.35}
+.theme .sw i:nth-child(1){top:14px}.theme .sw i:nth-child(2){top:28px;right:45%}
+.theme .sw b{position:absolute;left:10px;bottom:12px;width:40%;height:9px;border-radius:5px}
+.theme .nm{padding:7px 10px;font-weight:600}
+
+/* keys */
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+@media (max-width:760px){.keys{grid-template-columns:1fr}}
+.keys div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.keys div span:last-child{color:var(--muted);text-align:right}
+.keys kbd{font:600 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 8px;margin-right:4px;white-space:nowrap;display:inline-block}
+
+/* steps / faq */
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.steps .card{position:relative;padding-top:52px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 0}
+
+.final{text-align:center}
+.final .btn.primary{background:var(--brand);color:#fff}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+footer a{color:var(--ink)}
+.ver{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){.term .cur{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-256.png" alt="">FlyFTP</a>
+    <nav>
+      <a href="#features"><span class="zh">功能</span><span class="en">Features</span></a>
+      <a href="#terminal"><span class="zh">SSH 終端機</span><span class="en">Terminal</span></a>
+      <a href="#keys"><span class="zh">快捷鍵</span><span class="en">Shortcuts</span></a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/bittyferrari/flyftp">GitHub</a>
+    </nav>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="zh">English</span><span class="en">中文</span></button>
+    <a class="dl" href="https://github.com/bittyferrari/flyftp/releases/latest/download/FlyFTP-Windows.zip"><span class="zh">免費下載</span><span class="en">Download</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <img class="appicon" src="img/icon-256.png" alt="FlyFTP icon" width="104" height="104">
+    <h1>
+      <span class="zh">上傳、下載、連上主機<br><span class="grad">一個視窗全搞定</span></span>
+      <span class="en">Upload, download, SSH in.<br><span class="grad">All in one window.</span></span>
+    </h1>
+    <p class="lead">
+      <span class="zh">FileZilla 風格的 FTP / FTPS / SFTP 用戶端：左邊本機、右邊遠端，拖過去就傳。<br>多分頁同時連好幾台主機，SFTP 連線還直接附一個 SSH 終端機。</span>
+      <span class="en">A FileZilla-style FTP / FTPS / SFTP client: local on the left, remote on the right — drag to transfer. Keep several servers open in tabs, and get an SSH terminal right inside every SFTP connection.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/bittyferrari/flyftp/releases/latest/download/FlyFTP-Windows.zip">⬇ <span class="zh">免費下載</span><span class="en">Download free</span></a>
+      <a class="btn ghost" href="#terminal">⌨️ <span class="zh">看 SSH 終端機</span><span class="en">See the terminal</span></a>
+    </div>
+    <div class="meta">
+      <span>Windows 10 / 11</span>·<span>64-bit</span>·<span class="zh">免安裝</span><span class="en">No installer</span>·<span class="ver">v1.0.0</span>
+    </div>
+
+    <div class="shot">
+      <div class="titlebar"><img src="img/favicon.png" alt=""><span class="t">FlyFTP</span><i>─</i><i>☐</i><i>✕</i></div>
+      <img src="img/screenshot.png" alt="FlyFTP window" width="1280" height="820">
+    </div>
+  </div>
+</section>
+
+<!-- features -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow"><span class="zh">完全免費 · 沒有廣告 · 不收集資料</span><span class="en">Free · no ads · no tracking</span></span>
+    <h2><span class="zh">熟悉的雙窗格，少掉麻煩的地方</span><span class="en">The two-pane layout you know, minus the hassle</span></h2>
+    <p class="sub"><span class="zh">用過 FileZilla 就會用。FlyFTP 把常做的事變得更順：多分頁、拖到桌面、背景傳輸、連上就能下指令。</span><span class="en">If you’ve used FileZilla, you already know FlyFTP. It just smooths out the everyday stuff: tabs, drag to desktop, background transfers and a shell one click away.</span></p>
+    <div class="grid">
+      <div class="card"><div class="em">🔌</div><h3><span class="zh">FTP、FTPS、SFTP</span><span class="en">FTP, FTPS, SFTP</span></h3><p><span class="zh">FTPS 用 explicit TLS 並重用 TLS session；SFTP 支援密碼、私鑰（OpenSSH 或 PuTTY .ppk）和 ssh-agent。</span><span class="en">Explicit TLS with session reuse; SFTP with password, private key (OpenSSH or PuTTY .ppk) or ssh-agent.</span></p></div>
+      <div class="card"><div class="em">🗂️</div><h3><span class="zh">多分頁連線</span><span class="en">Connection tabs</span></h3><p><span class="zh">每個分頁有自己的本機 / 遠端窗格和連線，同時開好幾台主機；分頁可以拖曳排序、複製、重新連線。</span><span class="en">Every tab has its own panes and connection, so several servers stay open at once. Drag to reorder, duplicate or reconnect.</span></p></div>
+      <div class="card"><div class="em">🖱️</div><h3><span class="zh">拖放傳輸</span><span class="en">Drag and drop</span></h3><p><span class="zh">兩個窗格互拖、從檔案總管拖進來上傳，還能把遠端檔案直接拖到桌面。</span><span class="en">Drag between the panes, drop in from Explorer to upload, or drag remote files straight onto your desktop.</span></p></div>
+      <div class="card"><div class="em">📥</div><h3><span class="zh">背景傳輸佇列</span><span class="en">Background queue</span></h3><p><span class="zh">傳輸用獨立連線跑，邊傳邊瀏覽；整個資料夾遞迴傳，顯示進度與速度，可暫停、取消、重試。</span><span class="en">Transfers run on their own connections while you keep browsing. Whole folders, progress and speed, pause, cancel and retry.</span></p></div>
+      <div class="card"><div class="em">🔐</div><h3><span class="zh">密碼不落地</span><span class="en">Passwords stay safe</span></h3><p><span class="zh">站台管理員的密碼存在 Windows 認證管理員，不會用明文寫進檔案；日誌裡的密碼也會遮住。</span><span class="en">Site Manager passwords live in Windows Credential Manager — never in plain text — and are masked in the log.</span></p></div>
+      <div class="card"><div class="em">🛡️</div><h3><span class="zh">主機金鑰驗證</span><span class="en">Host key checks</span></h3><p><span class="zh">第一次連 SFTP 會顯示 SHA256 指紋讓你確認；金鑰一變就警告，防中間人攻擊。</span><span class="en">See the SHA256 fingerprint on first connect, and get a warning if the key ever changes.</span></p></div>
+      <div class="card"><div class="em">🎨</div><h3><span class="zh">20 種主題</span><span class="en">20 themes</span></h3><p><span class="zh">Nord、Dracula、Gruvbox、Catppuccin、Tokyo Night… 再加 12 種強調色；預設跟著系統深淺色。</span><span class="en">Nord, Dracula, Gruvbox, Catppuccin, Tokyo Night and more, plus 12 accent colors. Follows Windows light / dark by default.</span></p></div>
+      <div class="card"><div class="em">🌏</div><h3><span class="zh">11 種語言</span><span class="en">11 languages</span></h3><p><span class="zh">繁中、簡中、English、日本語、한국어、西、法、德、葡、俄、越；舊 FTP 主機的 Big5 / GBK / Shift_JIS 檔名也能選。</span><span class="en">English, Chinese, Japanese, Korean, Spanish, French, German, Portuguese, Russian and Vietnamese — plus Big5 / GBK / Shift_JIS for old FTP servers.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- terminal -->
+<section class="alt" id="terminal">
+  <div class="wrap">
+    <div class="feature-row">
+      <div class="term" role="img" aria-label="SSH terminal">
+        <div class="bar"><b>bitty@example.com</b><span style="margin-left:auto">xterm-256color</span></div>
+<pre><span class="g">bitty@web01</span>:<span class="b">/var/www</span>$ ls -l
+<span class="m">total 117248</span>
+drwxr-xr-x 4 www  www      4096 <span class="b">html</span>
+drwxr-xr-x 2 www  www      4096 <span class="b">logs</span>
+-rw-r--r-- 1 www  www 119963648 <span class="y">backup.tar.gz</span>
+-rw-r--r-- 1 www  www      4198 index.php
+<span class="g">bitty@web01</span>:<span class="b">/var/www</span>$ sudo systemctl reload nginx
+<span class="g">bitty@web01</span>:<span class="b">/var/www</span>$ <span class="cur"></span></pre>
+      </div>
+      <div>
+        <span class="eyebrow"><span class="zh">內建 SSH 終端機</span><span class="en">Built-in SSH terminal</span></span>
+        <h3><span class="zh">檔案傳完，指令就在下面</span><span class="en">Files on top, shell underneath</span></h3>
+        <p><span class="zh">SFTP 連線的窗格下方直接打開終端機，重用同一條 SSH 連線，不用再登入一次。在遠端資料夾按右鍵「在終端機開啟此資料夾」，就切到那個路徑。</span><span class="en">Open a terminal right below the panes of any SFTP connection. It reuses the same SSH session, so there’s no second login — and “Open folder in terminal” jumps straight to the path you’re browsing.</span></p>
+        <ul>
+          <li><span class="zh">xterm-256color 色彩，vim / less / htop 這類全螢幕程式都能用</span><span class="en">xterm-256color, with full-screen apps like vim, less and htop</span></li>
+          <li><span class="zh">捲動回看、輸入法輸入、中日韓全形字</span><span class="en">Scrollback, IME input and wide CJK characters</span></li>
+          <li><span class="zh">Ctrl+` 開關；選取後 Ctrl+C 複製、Ctrl+V 貼上</span><span class="en">Toggle with Ctrl+`; select then Ctrl+C to copy, Ctrl+V to paste</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div>
+        <span class="eyebrow"><span class="zh">傳輸佇列</span><span class="en">Transfer queue</span></span>
+        <h3><span class="zh">丟進佇列，繼續做你的事</span><span class="en">Queue it up and keep working</span></h3>
+        <p><span class="zh">傳輸在背景用另外的連線跑，不會卡住瀏覽。整個資料夾會自動展開成一個個檔案，每個都有進度和速度。</span><span class="en">Transfers run in the background on separate connections, so browsing never stalls. Folders expand into individual files, each with its own progress and speed.</span></p>
+        <ul>
+          <li><span class="zh">檔案已存在時：覆寫、大小不同才覆寫、來源較新才覆寫、略過</span><span class="en">When a file exists: overwrite, overwrite if size differs, overwrite if newer, or skip</span></li>
+          <li><span class="zh">斷線自動重連；有顏色的指令 / 回應日誌</span><span class="en">Automatic reconnect, and a color-coded command / response log</span></li>
+          <li><span class="zh">遠端可以新增資料夾、改名、遞迴刪除、改權限（chmod）</span><span class="en">Remote mkdir, rename, recursive delete and chmod</span></li>
+        </ul>
+      </div>
+      <div class="queue" role="img" aria-label="Transfer queue">
+        <div class="row"><span>↑</span><span class="n">/var/www/photo.jpg</span><span class="bar"><i style="width:100%;background:#5fd38d"></i></span><span class="ok"><span class="zh">完成</span><span class="en">Done</span></span></div>
+        <div class="row"><span>↑</span><span class="n">/var/www/data.zip</span><span class="bar"><i style="width:42%"></i></span><span class="run">3.2 MB/s</span></div>
+        <div class="row"><span>↓</span><span class="n">/var/www/backup.tar.gz</span><span class="bar"><i style="width:0"></i></span><span class="wait"><span class="zh">等待中</span><span class="en">Queued</span></span></div>
+        <div class="row"><span>↓</span><span class="n">/var/www/logs/access.log</span><span class="bar"><i style="width:0"></i></span><span class="wait"><span class="zh">等待中</span><span class="en">Queued</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- themes -->
+<section id="themes">
+  <div class="wrap">
+    <span class="eyebrow"><span class="zh">主題 · 強調色</span><span class="en">Themes · accents</span></span>
+    <h2><span class="zh">挑一個看得順眼的</span><span class="en">Make it yours</span></h2>
+    <p class="sub"><span class="zh">在「檔案 → 設定」（Ctrl+,）即時預覽 20 種主題和 12 種強調色；檔案圖示依類型上色。</span><span class="en">Preview 20 themes and 12 accent colors live in File → Settings (Ctrl+,). File icons are colored by type.</span></p>
+    <div class="themes" id="themeGrid"></div>
+  </div>
+</section>
+
+<!-- keys -->
+<section class="alt" id="keys">
+  <div class="wrap">
+    <span class="eyebrow"><span class="zh">快捷鍵</span><span class="en">Shortcuts</span></span>
+    <h2><span class="zh">手不用離開鍵盤</span><span class="en">Keep your hands on the keys</span></h2>
+    <div class="keys" style="margin-top:28px">
+      <div><span><kbd>Ctrl+T</kbd></span><span><span class="zh">新分頁</span><span class="en">New tab</span></span></div>
+      <div><span><kbd>Ctrl+W</kbd></span><span><span class="zh">關閉分頁</span><span class="en">Close tab</span></span></div>
+      <div><span><kbd>Ctrl+Tab</kbd></span><span><span class="zh">切換分頁</span><span class="en">Next tab</span></span></div>
+      <div><span><kbd>Ctrl+K</kbd></span><span><span class="zh">快速連線列（可貼 sftp://user@host:2222）</span><span class="en">Quick Connect Bar (paste sftp://user@host:2222)</span></span></div>
+      <div><span><kbd>Ctrl+`</kbd></span><span><span class="zh">開關 SSH 終端機</span><span class="en">Toggle SSH terminal</span></span></div>
+      <div><span><kbd>Ctrl+,</kbd></span><span><span class="zh">設定（外觀、語言、傳輸、終端機）</span><span class="en">Settings (look, language, transfers, terminal)</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- setup -->
+<section id="setup">
+  <div class="wrap">
+    <span class="eyebrow"><span class="zh">開始使用</span><span class="en">Getting started</span></span>
+    <h2><span class="zh">三步驟連上主機</span><span class="en">Three steps</span></h2>
+    <div class="steps" style="margin-top:28px">
+      <div class="card"><h3><span class="zh">下載並解壓縮</span><span class="en">Download and unzip</span></h3><p><span class="zh">下載 FlyFTP-Windows.zip，解壓縮到任何地方，不用安裝。</span><span class="en">Grab FlyFTP-Windows.zip and unzip it anywhere — no installer.</span></p></div>
+      <div class="card"><h3><span class="zh">打開 FlyFTP.exe</span><span class="en">Run FlyFTP.exe</span></h3><p><span class="zh">第一次如果跳出「Windows 已保護您的電腦」，按「其他資訊 → 仍要執行」。</span><span class="en">If SmartScreen says “Windows protected your PC”, click More info → Run anyway.</span></p></div>
+      <div class="card"><h3><span class="zh">加入站台</span><span class="en">Add a site</span></h3><p><span class="zh">在站台管理員填好主機和帳號，下次點一下就連上。</span><span class="en">Fill in the host and login in the Site Manager — next time it’s one click.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- faq -->
+<section class="alt" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <span class="eyebrow">FAQ</span>
+    <h2><span class="zh">常見問題</span><span class="en">Questions</span></h2>
+    <details><summary><span class="zh">真的免費嗎？</span><span class="en">Is it really free?</span></summary><p><span class="zh">是的，沒有試用期、沒有廣告，也不會收集任何資料。</span><span class="en">Yes — no trial, no ads, and no data collection.</span></p></details>
+    <details><summary><span class="zh">密碼存在哪裡？</span><span class="en">Where are my passwords stored?</span></summary><p><span class="zh">存在 Windows 認證管理員。站台設定在 %APPDATA%\FlyFTP\sites.json，裡面不含密碼；信任的 SFTP 主機金鑰在同一個資料夾的 known_hosts。</span><span class="en">In Windows Credential Manager. Site settings live in %APPDATA%\FlyFTP\sites.json without passwords, and trusted SFTP host keys sit next to it in known_hosts.</span></p></details>
+    <details><summary><span class="zh">支援哪些 Windows？</span><span class="en">Which Windows versions work?</span></summary><p><span class="zh">Windows 10 / 11 64 位元。</span><span class="en">64-bit Windows 10 and 11.</span></p></details>
+    <details><summary><span class="zh">為什麼會跳 SmartScreen 警告？</span><span class="en">Why does SmartScreen warn me?</span></summary><p><span class="zh">FlyFTP 還沒有買 Windows 程式碼簽章憑證，所以第一次執行會跳「Windows 已保護您的電腦」。按「其他資訊 → 仍要執行」就可以了。</span><span class="en">FlyFTP isn’t code-signed yet, so Windows shows “Windows protected your PC” the first time. Click More info → Run anyway.</span></p></details>
+    <details><summary><span class="zh">中文檔名在舊主機上變亂碼？</span><span class="en">Garbled file names on an old server?</span></summary><p><span class="zh">FTP 站台可以選檔名編碼，比較舊的中文 FTP 主機選 big5 通常就好了。</span><span class="en">Pick a filename encoding for the FTP site — older Chinese servers usually want big5.</span></p></details>
+    <details><summary><span class="zh">現在還不支援什麼？</span><span class="en">What isn’t supported yet?</span></summary><p><span class="zh">斷點續傳、implicit FTPS（port 990）和多條同時傳輸連線還沒做；FTPS 目前不驗證伺服器憑證。</span><span class="en">Resuming interrupted transfers, implicit FTPS (port 990) and multiple simultaneous transfer connections. FTPS doesn’t verify the server certificate yet.</span></p></details>
+    <details><summary><span class="zh">發現問題或有建議？</span><span class="en">Found a bug or have an idea?</span></summary><p><span class="zh">歡迎到 <a href="https://github.com/bittyferrari/flyftp/issues">GitHub Issues</a> 告訴我。</span><span class="en">Please open an issue on <a href="https://github.com/bittyferrari/flyftp/issues">GitHub</a>.</span></p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2><span class="zh">開始傳檔吧</span><span class="en">Start transferring</span></h2>
+    <p class="sub" style="margin:0 auto 28px"><span class="zh">免費、免安裝，解壓縮就能用。</span><span class="en">Free, no installer — unzip and go.</span></p>
+    <a class="btn primary" href="https://github.com/bittyferrari/flyftp/releases/latest/download/FlyFTP-Windows.zip">⬇ <span class="zh">下載 FlyFTP</span><span class="en">Download FlyFTP</span> <span class="ver">v1.0.0</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/bittyferrari/flyftp/releases"><span class="zh">版本紀錄</span><span class="en">Release notes</span></a>
+      <a href="https://github.com/bittyferrari/flyftp/issues"><span class="zh">回報問題</span><span class="en">Report a problem</span></a>
+      <a href="../">bittyferrari.github.io</a>
+    </div>
+    <p>© 2026 Bitty Ferrari</p>
+    <p class="zh">FlyFTP 是獨立開發的第三方軟體，與 FileZilla 專案或 Microsoft 沒有任何關聯，也未經其贊助或認可。Windows 是 Microsoft Corporation 的商標。</p>
+    <p class="en">FlyFTP is an independent product and is not affiliated with, endorsed by, or sponsored by the FileZilla project or Microsoft. Windows is a trademark of Microsoft Corporation.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function pick(){
+    try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||q==='en')return q;}catch(e){}
+    try{var s=localStorage.getItem('flyftp-lang');if(s==='zh'||s==='en')return s;}catch(e){}
+    var n=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+    return /^zh/i.test(n)?'zh':'en';
+  }
+  function set(l){
+    root.setAttribute('data-l',l);
+    root.setAttribute('lang',l==='zh'?'zh-Hant':'en');
+    document.title=l==='zh'?'FlyFTP — FileZilla 風格的 FTP / SFTP 用戶端':'FlyFTP — A FileZilla-style FTP / SFTP client';
+  }
+
+  // 主題色票：[名稱, 背景, 文字, 強調色]
+  var themes=[
+    ['Light','#f6f7f9','#1c2230','#1f7bff'],['Dark','#1b1f27','#e4e8ef','#4c8dff'],
+    ['Nord','#2e3440','#d8dee9','#88c0d0'],['Dracula','#282a36','#f8f8f2','#bd93f9'],
+    ['Gruvbox','#282828','#ebdbb2','#fe8019'],['Catppuccin','#1e1e2e','#cdd6f4','#cba6f7'],
+    ['Tokyo Night','#1a1b26','#c0caf5','#7aa2f7'],['Solarized','#fdf6e3','#586e75','#268bd2'],
+    ['One Dark','#282c34','#abb2bf','#61afef'],['Monokai','#272822','#f8f8f2','#a6e22e'],
+    ['High Contrast','#000000','#ffffff','#ffd400'],['Rosé Pine','#191724','#e0def4','#ebbcba']
+  ];
+  var g=document.getElementById('themeGrid');
+  themes.forEach(function(t){
+    var d=document.createElement('div');d.className='theme';
+    d.innerHTML='<div class="sw" style="background:'+t[1]+'"><i style="background:'+t[2]+'"></i><i style="background:'+t[2]+'"></i><b style="background:'+t[3]+'"></b></div><div class="nm"></div>';
+    d.querySelector('.nm').textContent=t[0];
+    g.appendChild(d);
+  });
+
+  set(pick());
+  document.getElementById('langBtn').addEventListener('click',function(){
+    var l=root.getAttribute('data-l')==='zh'?'en':'zh';set(l);
+    try{localStorage.setItem('flyftp-lang',l);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
