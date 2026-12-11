@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bitty Ferrari — Apps</title>
-<meta name="description" content="Bitty Ferrari — indie macOS / Windows / Android / iOS apps: Mochabar (a Windows-style taskbar for Mac), FileDeck, GitDeck, Foomac / Foowin music players, Hayabubusa image viewer, Bluetooth keyboard & mouse, FTP / HTTP servers, GPS tools, TRA Timetable, YoWeather, Video Masker. Privacy-first, zero data collection.">
+<meta name="description" content="Bitty Ferrari — indie macOS / Windows / Android / iOS apps: Mochabar (a Windows-style taskbar for Mac), FileDeck, GitDeck, Foomac / Foowin music players, FlyFTP FTP / SFTP client, Hayabubusa image viewer, Bluetooth keyboard & mouse, FTP / HTTP servers, GPS tools, TRA Timetable, YoWeather, Video Masker. Privacy-first, zero data collection.">
 <meta name="theme-color" content="#07070c">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -405,6 +405,9 @@ const apps = [
  {n:'Foowin',img:'foowin/img/icon-256.png',c:'#00b7ff',p:'Windows',t:'media win',pkg:'Windows 10 / 11 · Free · v1.0.4',u:'foowin/',link:'more',
   s:{zh:'Foomac 的 Windows 版',en:'The Windows edition of Foomac',ja:'Foomac の Windows 版',ko:'Foomac의 Windows 버전'},
   d:{zh:'同樣的 foobar2000 風格：資料夾掃描、zip 直接播、樹狀圖與表格式播放清單。用系統內建 WebView2，安裝檔只有 2 MB 左右。',en:'The same foobar2000-style player: folder scanning, zip playback, folder tree and table playlists. Built on the system WebView2, so the installer is only about 2 MB.',ja:'同じ foobar2000 スタイル。フォルダスキャン、zip 再生、ツリーと表形式プレイリスト。システムの WebView2 を使うのでインストーラーは約 2 MB。',ko:'같은 foobar2000 스타일. 폴더 스캔, zip 재생, 트리와 표 형식 재생목록. 시스템 WebView2를 사용해 설치 파일은 약 2 MB.'}},
+ {n:'FlyFTP',img:'flyftp/img/icon-256.png',c:'#1f7bff',p:'Windows',t:'files win',pkg:'Windows 10 / 11 · Free · v1.0.0',u:'flyftp/',link:'more',
+  s:{zh:'FileZilla 風格的 FTP / SFTP 用戶端',en:'A FileZilla-style FTP / SFTP client',ja:'FileZilla 風の FTP / SFTP クライアント',ko:'FileZilla 스타일 FTP / SFTP 클라이언트'},
+  d:{zh:'FTP、FTPS、SFTP 都支援：多分頁連線、拖放傳輸、背景傳輸佇列，SFTP 連線還內建 SSH 終端機。20 種主題、11 種語言。',en:'FTP, FTPS and SFTP with connection tabs, drag-and-drop transfers and a background queue — plus a built-in SSH terminal for SFTP. 20 themes, 11 languages.',ja:'FTP・FTPS・SFTP に対応。マルチタブ接続、ドラッグ＆ドロップ転送、バックグラウンドの転送キュー、SFTP には SSH ターミナルを内蔵。20 種のテーマと 11 言語。',ko:'FTP, FTPS, SFTP 지원. 멀티 탭 연결, 드래그 앤 드롭 전송, 백그라운드 전송 대기열, SFTP에는 SSH 터미널 내장. 20가지 테마, 11개 언어.'}},
  {n:'Hayabubusa',img:'hayabubusa/img/icon-256.png',c:'#ffb020',p:'macOS · Win',t:'media mac win',pkg:'macOS 11+ · Windows 10 / 11 · Open source',u:'hayabubusa/',link:'more',
   s:{zh:'點了就開的輕量看圖程式',en:'An image viewer that opens instantly',ja:'クリックで即開く軽量ビューア',ko:'클릭하면 바로 열리는 이미지 뷰어'},
   d:{zh:'Rust 寫的輕量快速看圖程式：點圖秒開、按 Enter 在單圖與縮圖之間切換、漫畫模式一路往下捲。免費、開源。',en:'A lightweight, fast image viewer written in Rust: opens in an instant, Enter toggles single image and thumbnails, and a manga mode scrolls straight down. Free and open source.',ja:'Rust 製の軽量・高速な画像ビューア。一瞬で開き、Enter で単一表示とサムネイルを切り替え、マンガモードで縦にスクロール。無料・オープンソース。',ko:'Rust로 만든 가볍고 빠른 이미지 뷰어. 즉시 열리고, Enter로 단일 이미지와 썸네일 전환, 만화 모드로 쭉 스크롤. 무료·오픈 소스.'}},
@@ -599,7 +602,7 @@ function counters(){$$('[data-count]').forEach(el=>{const to=+el.dataset.count,s
   const step=t=>{s??=t;const p=Math.min((t-s)/1300,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
 
 /* marquee */
-const mq=['Mochabar','FileDeck','GitDeck','Foomac','Foowin','Hayabubusa','macOS','Windows','Bluetooth Keyboard','HTTP Server','Video Masker','TRA Timetable','YoWeather','HeatCheck','0 trackers','Android','iOS','日本語','한국어','繁體中文'];
+const mq=['Mochabar','FileDeck','GitDeck','Foomac','Foowin','FlyFTP','Hayabubusa','macOS','Windows','Bluetooth Keyboard','HTTP Server','Video Masker','TRA Timetable','YoWeather','HeatCheck','0 trackers','Android','iOS','日本語','한국어','繁體中文'];
 $('#track').innerHTML=[...mq,...mq].map(x=>`<span>${x}</span><span><em>✦</em></span>`).join('');
 
 /* cursor + magnetic */
