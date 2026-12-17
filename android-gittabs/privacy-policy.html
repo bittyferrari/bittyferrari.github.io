@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitTabs Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --line:#d1d9e0; --accent:#0969da; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --line:#30363d; --accent:#4493f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  ul { padding-left: 1.3em; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .summary { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; }
+  .summary p { margin: 0; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GitTabs Privacy Policy</h1>
+  <p class="meta">Effective date: December 17, 2026 &middot; App: GitTabs (com.bittyferrari.gittabs)</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> GitTabs does not collect, store, or share any personal data. It has no accounts, no analytics, no advertising, and no tracking. Everything you work with stays on your device or goes only to the Git servers you choose to connect to.</p>
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>GitTabs is a Git client for Android developed by an independent developer ("we", "us"). This policy explains how the app handles information.</p>
+
+  <h2>2. Information we collect</h2>
+  <p>We do not collect any information. GitTabs does not include analytics, crash reporting, advertising SDKs, or any other third-party tracking code, and it does not send data to servers operated by us. We do not have a server for the app.</p>
+
+  <h2>3. Data stored on your device</h2>
+  <p>To work as a Git client, the app stores the following data locally on your device only:</p>
+  <ul>
+    <li><strong>Repositories</strong> you clone or open, including their files and history. By default, cloned repositories are saved in the app's own storage folder (<code>Android/data/com.bittyferrari.gittabs/files</code>).</li>
+    <li><strong>App settings</strong>, such as bookmarks, open tabs, theme, and language, saved in the app's private storage.</li>
+    <li><strong>Git credentials</strong> (usernames, passwords, or personal access tokens), only if you choose "remember". They are encrypted using the Android Keystore.</li>
+    <li><strong>SSH keys</strong> that you generate or paste in the app, saved in the app's private storage.</li>
+    <li><strong>Git identity</strong> (author name and email) that you enter for commits, written into your repositories' Git configuration as Git normally does.</li>
+  </ul>
+  <p>Android cloud backup is disabled for this app, so this data is not uploaded to backup services by the app.</p>
+
+  <h2>4. Network connections</h2>
+  <p>GitTabs uses the internet only to perform Git operations you start, such as clone, fetch, pull, and push. These connections go directly from your device to the Git hosts you configure (for example GitHub, GitLab, Bitbucket, or your own server) over HTTPS or SSH. Your credentials are sent only to the host they belong to. Those services handle your data according to their own privacy policies.</p>
+  <p>If you tap the optional donation link in Settings, it opens PayPal in your browser. Any payment is handled entirely by PayPal under its own privacy policy; the app receives no information about it.</p>
+
+  <h2>5. Permissions</h2>
+  <ul>
+    <li><strong>Internet</strong> &ndash; required for Git network operations described above.</li>
+    <li><strong>All files access</strong> (optional) &ndash; only if you turn it on in Settings, to let the app open repositories stored elsewhere on your device's shared storage. It is used only to read and write the repositories you select.</li>
+  </ul>
+
+  <h2>6. Sharing of information</h2>
+  <p>We do not sell, rent, trade, or share any information with anyone, because we do not collect any.</p>
+
+  <h2>7. Deleting your data</h2>
+  <p>You can remove saved credentials and SSH keys in the app's Settings, and delete repositories from your device at any time. Uninstalling GitTabs deletes its private data and the repositories in its own storage folder. Repositories you opened from other locations on shared storage are not deleted.</p>
+
+  <h2>8. Children's privacy</h2>
+  <p>GitTabs is a developer tool and is not directed at children. It does not knowingly collect information from anyone, including children under 13.</p>
+
+  <h2>9. Security</h2>
+  <p>Saved credentials are encrypted with the Android Keystore, and other app data is kept in storage that other apps cannot access. Data you keep in shared storage (for example repositories opened from <code>/sdcard</code>) may be readable by other apps that have storage permission.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If this policy changes, the updated version will be posted on this page with a new effective date.</p>
+
+  <h2>11. Contact</h2>
+  <p>If you have any questions about this policy, contact: <a href="mailto:bittyferrari@gmail.com">bittyferrari@gmail.com</a></p>
+
+  <footer>&copy; 2026 GitTabs</footer>
+</main>
+</body>
+</html>
