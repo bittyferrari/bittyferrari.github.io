@@ -43,8 +43,8 @@
     <div>
       <h1><span data-l="en">HTTP Server — Privacy Policy</span><span data-l="zh">HTTP Server 隱私權政策</span></h1>
       <div class="meta">
-        <span data-l="en">Effective date: November 2, 2026 · App ID: com.bittyferrari.http_server</span>
-        <span data-l="zh">生效日期：2026 年 11 月 2 日 · App ID：com.bittyferrari.http_server</span>
+        <span data-l="en">Effective date: December 26, 2026 · App ID: com.bittyferrari.http_server</span>
+        <span data-l="zh">生效日期：2026 年 12 月 26 日 · App ID：com.bittyferrari.http_server</span>
       </div>
     </div>
     <div class="lang" role="group" aria-label="Language">
@@ -56,14 +56,14 @@
   <!-- ===================== ENGLISH ===================== -->
   <section data-l="en">
     <div class="summary">
-      <strong>In short:</strong> HTTP Server does not collect, store on any remote server, sell or share your personal data. It has no accounts, no ads, no analytics and no tracking. Everything the app does happens on your device and your local network.
+      <strong>In short:</strong> HTTP Server does not send your data to the developer, and we do not collect, sell or share it. It has no accounts, no ads, no analytics and no tracking. The app works on your device and your local network. Your files pass through an outside service only if you turn on the optional internet link.
     </div>
 
     <h2>1. What the app does</h2>
     <p>HTTP Server turns your Android device into a web server on your local Wi-Fi network. Other devices on the same network can open the shown address in a browser to browse, download and (if you allow it) upload files in a folder you choose, and to play the built-in browser games with each other.</p>
 
     <h2>2. Information we collect</h2>
-    <p>We (the developer) do not collect any information. The app contains no analytics, advertising, crash-reporting or tracking SDKs, and it does not send any data to the developer or to any third-party server.</p>
+    <p>We (the developer) do not collect any information. The app contains no analytics, advertising, crash-reporting or tracking SDKs, and it does not send any data to the developer. The third-party services that may be involved are listed in section 6.</p>
 
     <h2>3. Data stored on your device</h2>
     <p>The following is stored only in the app's private storage on your device and is never transmitted to us:</p>
@@ -72,28 +72,48 @@
       <tr><td>Settings (port, language, theme, site name, read-only mode, selected network address)</td><td>Remember your preferences</td></tr>
       <tr><td>Access to the folder you picked (via the Android system folder picker)</td><td>Serve that folder's files; the app cannot see other folders</td></tr>
       <tr><td>Optional access password</td><td>Protect the server from other people on your network</td></tr>
+      <tr><td>Keys for the internet, inbox and monitor links, and your Pinggy Pro token if you enter one</td><td>Make those links work and keep out people who don't have them</td></tr>
+      <tr><td>Approved devices (an ID, device name and browser type), if you require approval for new devices</td><td>Remember which devices you have allowed</td></tr>
     </table>
     <p>You can remove all of this at any time by clearing the app's data or uninstalling the app. You can also revoke folder access in Android settings.</p>
 
     <h2>4. Files and local network activity</h2>
     <ul>
-      <li>Files are transferred directly between your device and the browsers that connect to it over your local network. They do not pass through any server of ours.</li>
-      <li>While the server is running, the app may show recent activity (for example, which device address visited, downloaded or uploaded a file) so you can see who is using your server. This is shown on your device only.</li>
+      <li>Files are transferred directly between your device and the browsers that connect to it over your local network, unless you turn on the internet link described below. They never pass through any server of ours.</li>
+      <li>While the server is running, the app may show recent activity (for example, which device address visited, downloaded or uploaded a file) so you can see who is using your server. This is shown on your device only and kept in memory, up to 50 entries.</li>
       <li>Names that players type in the browser games, and game state, are kept in memory only while the server is running and are only shared with other players in the same game room.</li>
-      <li>Anyone on the same network who knows the address can reach the server. We recommend enabling the password and read-only mode, and only running the server on networks you trust. Connections use plain HTTP on your local network and are not encrypted.</li>
+      <li>Messages in the encrypted chat are encrypted in the browser. Your phone only relays them and keeps no copy.</li>
+      <li>If you create an inbox link, anyone who has it can upload files into the folder you choose. They cannot see or download your files.</li>
+      <li>The app announces the server's name on your local network so other devices can find it. You can turn this off.</li>
+      <li>Anyone on the same network who knows the address can reach the server. We recommend enabling the password and read-only mode, and only running the server on networks you trust. By default, connections on your local network use plain HTTP and are not encrypted.</li>
+    </ul>
+    <h3>Internet link (optional)</h3>
+    <ul>
+      <li>The internet link is off until you turn it on. It gives your server a web address that works outside your local network, through a tunnel service: Pinggy, or localhost.run as a backup.</li>
+      <li>While it is on, everything internet visitors open, download or upload passes through the tunnel service's servers. The service can see the IP addresses of your phone and your visitors, and may be technically able to see the content.</li>
+      <li>The link contains a secret key, and only people who have the full link can get in. They can view and download files. They can upload, rename and delete only if you allow changes.</li>
+      <li>The link stops working when you turn it off or stop the server.</li>
     </ul>
 
     <h2>5. Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why</th></tr>
-      <tr><td>Internet, network state, Wi-Fi state</td><td>Run the web server and show your device's local address</td></tr>
+      <tr><td>Internet, network state, Wi-Fi state, Wi-Fi multicast</td><td>Run the web server, show your device's local address, let other devices find the server, and run the internet link if you turn it on</td></tr>
       <tr><td>Foreground service, wake lock</td><td>Keep the server running while the screen is off</td></tr>
       <tr><td>Notifications</td><td>Show the "server running" notification with a stop button</td></tr>
     </table>
-    <p>The app does not request access to your contacts, location, camera, microphone, or all files on your device.</p>
+    <p>The app does not request access to your contacts, location, or all files on your device.</p>
+    <h3>Camera and microphone (optional monitor)</h3>
+    <ul>
+      <li>The camera and microphone permissions are requested only when you turn on the monitor. Unless automatic recording is on, they are used only while someone has the monitor link open.</li>
+      <li>If you turn on monitor recording, the camera also runs when nobody is watching and with the screen off, to record silent video when something moves or to take photos at the interval you set. A notification shows that the monitor is on.</li>
+      <li>Recordings are saved only in the <code>Monitor</code> folder inside the shared folder you picked, and the oldest are deleted when your space limit is reached. They are never sent to us. Anyone you let open your shared folder can view them, including through the internet link if it is on. The live monitor itself works only on your local network.</li>
+      <li>You can turn recording or the monitor off in the app at any time, and delete the recordings yourself.</li>
+    </ul>
 
     <h2>6. Third-party services</h2>
     <ul>
+      <li><strong>Pinggy and localhost.run:</strong> used only while the internet link is on, as described in section 4. Their own terms and privacy policies apply. See <a href="https://pinggy.io/" rel="noopener">pinggy.io</a> and <a href="https://localhost.run/" rel="noopener">localhost.run</a>.</li>
       <li><strong>Google Fonts:</strong> the web page served to browsers may load a font from Google Fonts if that browser has internet access. Google may receive the browser's IP address as part of that request. See <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.</li>
       <li><strong>PayPal:</strong> the optional "donate" link opens PayPal in your browser. Anything you do there is governed by <a href="https://www.paypal.com/privacy" rel="noopener">PayPal's Privacy Statement</a>.</li>
       <li><strong>Google Play:</strong> if you install the app from Google Play, Google may collect information under its own policies.</li>
@@ -112,14 +132,14 @@
   <!-- ===================== 繁體中文 ===================== -->
   <section data-l="zh">
     <div class="summary">
-      <strong>重點摘要：</strong>HTTP Server 不會蒐集、上傳、販售或分享你的個人資料。沒有帳號、沒有廣告、沒有分析或追蹤工具，所有運作都只在你的裝置和你的區域網路內進行。
+      <strong>重點摘要：</strong>HTTP Server 不會把你的資料傳給開發者，我們也不會蒐集、販售或分享。沒有帳號、沒有廣告、沒有分析或追蹤工具。App 在你的裝置和區域網路內運作，只有在你開啟選用的「網際網路連結」時，檔案才會經過外部服務。
     </div>
 
     <h2>1. App 的功能</h2>
     <p>HTTP Server 會把你的 Android 裝置變成區域 Wi-Fi 網路上的網頁伺服器。同一個網路內的其他裝置，可以用瀏覽器開啟畫面上顯示的網址，瀏覽、下載（在你允許時也可以上傳）你所選資料夾裡的檔案，並一起玩內建的網頁遊戲。</p>
 
     <h2>2. 我們蒐集的資料</h2>
-    <p>開發者不會蒐集任何資料。App 內沒有任何分析、廣告、當機回報或追蹤用的 SDK，也不會把任何資料傳送給開發者或第三方伺服器。</p>
+    <p>開發者不會蒐集任何資料。App 內沒有任何分析、廣告、當機回報或追蹤用的 SDK，也不會把任何資料傳送給開發者。可能涉及的第三方服務列在第 6 節。</p>
 
     <h2>3. 儲存在你裝置上的資料</h2>
     <p>以下資料只存在 App 於你裝置上的私有儲存空間，不會傳送給我們：</p>
@@ -128,28 +148,48 @@
       <tr><td>設定（連接埠、語言、主題、網站名稱、唯讀模式、選用的網路位址）</td><td>記住你的偏好設定</td></tr>
       <tr><td>你透過 Android 系統資料夾選擇器所選資料夾的存取權</td><td>提供該資料夾內的檔案；App 無法看到其他資料夾</td></tr>
       <tr><td>選用的存取密碼</td><td>避免同網路的其他人任意存取</td></tr>
+      <tr><td>網際網路連結、收件匣連結和監視器連結的金鑰，以及你自行填入的 Pinggy Pro token</td><td>讓這些連結運作，並擋下沒有連結的人</td></tr>
+      <tr><td>已允許的裝置（識別碼、裝置名稱、瀏覽器類型），僅在你要求新裝置須經同意時</td><td>記住你允許過哪些裝置</td></tr>
     </table>
     <p>你可以隨時清除 App 資料或解除安裝 App 來刪除以上所有資料，也可以在 Android 設定中撤銷資料夾存取權。</p>
 
     <h2>4. 檔案與區域網路活動</h2>
     <ul>
-      <li>檔案是在你的裝置和連線進來的瀏覽器之間，透過區域網路直接傳輸，不會經過我們的任何伺服器。</li>
-      <li>伺服器執行時，App 可能會顯示最近的活動（例如哪個裝置位址瀏覽、下載或上傳了檔案），讓你知道誰在使用你的伺服器。這些資訊只會顯示在你的裝置上。</li>
+      <li>檔案是在你的裝置和連線進來的瀏覽器之間，透過區域網路直接傳輸，除非你開啟下方說明的網際網路連結。檔案絕不會經過我們的任何伺服器。</li>
+      <li>伺服器執行時，App 可能會顯示最近的活動（例如哪個裝置位址瀏覽、下載或上傳了檔案），讓你知道誰在使用你的伺服器。這些資訊只會顯示在你的裝置上，並暫存在記憶體中，最多 50 筆。</li>
       <li>玩家在網頁遊戲中輸入的名稱與遊戲狀態，只在伺服器執行期間暫存在記憶體中，並只會分享給同一個遊戲房間的其他玩家。</li>
-      <li>同一網路中知道網址的任何人都可以連到伺服器。建議開啟密碼與唯讀模式，並只在你信任的網路上使用。區域網路連線使用一般 HTTP，未經加密。</li>
+      <li>加密聊天室的訊息會在瀏覽器中加密，你的手機只負責轉送，不會保留內容。</li>
+      <li>如果你建立收件匣連結，拿到連結的人都能上傳檔案到你指定的資料夾，但看不到也無法下載你的檔案。</li>
+      <li>App 會在區域網路上公布伺服器名稱，讓其他裝置找得到它。你可以關閉這項功能。</li>
+      <li>同一網路中知道網址的任何人都可以連到伺服器。建議開啟密碼與唯讀模式，並只在你信任的網路上使用。區域網路連線預設使用一般 HTTP，未經加密。</li>
+    </ul>
+    <h3>網際網路連結（選用）</h3>
+    <ul>
+      <li>網際網路連結預設關閉，由你自行開啟。它會透過通道服務（Pinggy，備用為 localhost.run），讓區域網路以外的人也能用網址連到你的伺服器。</li>
+      <li>開啟期間，外部訪客瀏覽、下載或上傳的內容都會經過通道服務的伺服器。該服務可以看到你手機和訪客的 IP 位址，技術上也可能看得到傳輸內容。</li>
+      <li>連結含有一組金鑰，只有拿到完整連結的人才進得來。他們可以瀏覽和下載檔案；只有在你允許修改時，才能上傳、重新命名或刪除。</li>
+      <li>你關閉這項功能或停止伺服器後，連結就會失效。</li>
     </ul>
 
     <h2>5. 權限說明</h2>
     <table>
       <tr><th>權限</th><th>用途</th></tr>
-      <tr><td>網際網路、網路狀態、Wi-Fi 狀態</td><td>執行網頁伺服器並顯示裝置的區域網路位址</td></tr>
+      <tr><td>網際網路、網路狀態、Wi-Fi 狀態、Wi-Fi 多點傳送</td><td>執行網頁伺服器、顯示裝置的區域網路位址、讓其他裝置找到伺服器，以及在你開啟時提供網際網路連結</td></tr>
       <tr><td>前景服務、保持喚醒</td><td>螢幕關閉時讓伺服器繼續運作</td></tr>
       <tr><td>通知</td><td>顯示「伺服器執行中」通知與停止按鈕</td></tr>
     </table>
-    <p>App 不會要求存取你的聯絡人、位置、相機、麥克風，或裝置上的所有檔案。</p>
+    <p>App 不會要求存取你的聯絡人、位置，或裝置上的所有檔案。</p>
+    <h3>相機與麥克風（選用的監視器）</h3>
+    <ul>
+      <li>只有在你打開監視器時才會要求相機與麥克風權限。沒有開啟自動錄影時，只在有人打開監視器連結時使用。</li>
+      <li>如果你開啟監視器錄影，沒有人在看或螢幕關閉時相機也會運作，用來在有動靜時錄下無聲影片，或依你設定的間隔拍照。通知列會顯示監視器開著。</li>
+      <li>錄影只存在你所選分享資料夾裡的 <code>Monitor</code> 資料夾，達到你設定的空間上限時會從最舊的開始刪除，不會傳送給我們。能打開你分享資料夾的人都看得到這些錄影，網際網路連結開啟時也包括透過連結進來的人。監視器的即時畫面則只能在區域網路內觀看。</li>
+      <li>你可以隨時在 App 裡關閉錄影或監視器，也可以自行刪除錄影。</li>
+    </ul>
 
     <h2>6. 第三方服務</h2>
     <ul>
+      <li><strong>Pinggy 與 localhost.run：</strong>只在網際網路連結開啟時使用，說明見第 4 節，並適用它們各自的條款與隱私權政策。詳見 <a href="https://pinggy.io/" rel="noopener">pinggy.io</a> 與 <a href="https://localhost.run/" rel="noopener">localhost.run</a>。</li>
       <li><strong>Google Fonts：</strong>提供給瀏覽器的網頁，在該瀏覽器可連上網際網路時，可能會從 Google Fonts 載入字型，Google 可能因此取得該瀏覽器的 IP 位址。詳見 <a href="https://policies.google.com/privacy?hl=zh-TW" rel="noopener">Google 隱私權政策</a>。</li>
       <li><strong>PayPal：</strong>選用的「贊助」連結會在瀏覽器開啟 PayPal，你在該網站上的行為受 <a href="https://www.paypal.com/privacy" rel="noopener">PayPal 隱私權聲明</a>規範。</li>
       <li><strong>Google Play：</strong>若你從 Google Play 安裝本 App，Google 可能依其自身政策蒐集資訊。</li>

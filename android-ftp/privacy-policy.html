@@ -36,16 +36,18 @@
 <div class="wrap">
 
 <h1>隱私權政策</h1>
-<p class="meta">應用程式：FTP Server（套件名稱 <code>com.bitty.ftpserver</code>）<br>
-生效日期：2026 年 9 月 22 日　·　最後更新：2026 年 9 月 22 日</p>
+<p class="meta">應用程式：FTP Server（套件名稱 <code>com.bittyferrari.ftpserver</code>）<br>
+生效日期：2026 年 12 月 26 日　·　最後更新：2026 年 12 月 26 日</p>
 
 <p class="lead"><strong>簡短版本：</strong>本應用程式不收集、不上傳、不分享任何個人資料。所有檔案與設定都只留在您自己的裝置上。開發者無法存取您的任何資料。</p>
 
 <h2>1. 這個應用程式做什麼</h2>
 <p>FTP Server 會在您的 Android 裝置上啟動一個 FTP 伺服器，讓同一個區域網路（例如同一個 Wi-Fi）中的電腦或其他裝置，可以連線瀏覽、下載、上傳、刪除或重新命名您授權範圍內的檔案。所有連線都是由您的裝置直接與您自己的區域網路裝置進行，不會經過開發者或任何第三方的伺服器。</p>
+<p>伺服器執行時，本應用程式會在區域網路上公布應用程式名稱與手機型號，讓其他裝置可以自動找到它。</p>
+<p>本應用程式也有 Wear OS 手錶版，可以用同樣的方式分享手錶上的檔案。手錶版預設只分享應用程式專用的資料夾，連線密碼會自動產生。本政策同樣適用於手錶版。</p>
 
 <h2>2. 我們收集哪些資料</h2>
-<p><strong>沒有。</strong>本應用程式不會收集、記錄或傳送任何個人資料，包括但不限於：</p>
+<p><strong>沒有。</strong>開發者不會收集或收到任何個人資料，包括但不限於：</p>
 <ul>
   <li>姓名、電子郵件、電話號碼或任何帳號資訊</li>
   <li>裝置識別碼、廣告識別碼、IP 位址</li>
@@ -54,9 +56,10 @@
   <li>使用行為、分析或當機統計資料</li>
 </ul>
 <p>本應用程式不含任何第三方分析、廣告或追蹤 SDK，也沒有使用任何第三方函式庫傳送資料。</p>
+<p>為了讓您知道誰在使用伺服器，應用程式畫面上的連線紀錄會顯示連線裝置的 IP 位址、時間與執行的操作。紀錄最多保留 300 行，只暫存在記憶體中，不會傳送給開發者，您也可以隨時清除。</p>
 
 <h2>3. 資料儲存在哪裡</h2>
-<p>您在應用程式中設定的項目（例如通訊埠、使用者名稱、密碼、分享的資料夾路徑）都只儲存在您裝置本機的應用程式私有儲存空間中。這些資料不會離開您的裝置，開發者無從讀取。解除安裝應用程式時，這些設定會一併移除。</p>
+<p>您在應用程式中設定的項目（例如通訊埠、使用者名稱、密碼、分享的資料夾路徑，以及使用 FTPS 時產生的憑證）都只儲存在您裝置本機的應用程式私有儲存空間中。這些資料不會離開您的裝置，開發者無從讀取。解除安裝應用程式時，這些設定會一併移除。</p>
 <p>您透過 FTP 存取的檔案本來就在您的裝置上，本應用程式只是在您主動啟動伺服器時提供存取管道，不會複製、上傳或備份這些檔案。</p>
 
 <h2>4. 權限說明</h2>
@@ -67,13 +70,14 @@
   <li><strong>前景服務</strong>（<code>FOREGROUND_SERVICE</code>、<code>FOREGROUND_SERVICE_SPECIAL_USE</code>）：讓伺服器在您切換到其他應用程式時仍能持續運作，並在通知列顯示執行中的狀態。</li>
   <li><strong>通知</strong>（<code>POST_NOTIFICATIONS</code>）：顯示伺服器正在執行的常駐通知，方便您隨時停止伺服器。</li>
   <li><strong>喚醒鎖定</strong>（<code>WAKE_LOCK</code>）：避免裝置在檔案傳輸過程中進入休眠而中斷連線。</li>
+  <li><strong>僅手錶版</strong>（<code>CHANGE_NETWORK_STATE</code>、<code>READ_MEDIA_AUDIO</code>、<code>READ_MEDIA_IMAGES</code>、<code>READ_MEDIA_VIDEO</code>）：開啟手錶的 Wi-Fi 連線；只有在您選擇分享整個手錶儲存空間時，才會要求檔案權限。</li>
 </ul>
 
 <h2>5. 資料分享與第三方</h2>
-<p>本應用程式不會將任何資料分享、販售或傳送給第三方。開發者不會收到任何來自本應用程式的資料。</p>
+<p>本應用程式不會將任何資料分享、販售或傳送給第三方。開發者不會收到任何來自本應用程式的資料。選用的贊助連結會在瀏覽器開啟 PayPal，您在該網站上的操作適用 PayPal 的隱私權政策。</p>
 
 <h2>6. 安全性提醒</h2>
-<p>FTP 是明文協定，帳號、密碼與檔案內容在網路上傳輸時不會加密。建議您：</p>
+<p>一般 FTP 是明文協定，帳號、密碼與檔案內容在網路上傳輸時不會加密。手機版可以在進階設定開啟 FTPS 來加密連線；FTPS 預設關閉，手錶版不支援。若設為「選用」，不使用 FTPS 的連線仍然不會加密。建議您：</p>
 <ul>
   <li>僅在您信任的私人網路（例如家中或公司的 Wi-Fi）中使用；</li>
   <li>設定不易猜測的使用者名稱與密碼，避免使用匿名登入；</li>
@@ -98,16 +102,18 @@
 <hr class="sep">
 
 <h1 id="en">Privacy Policy</h1>
-<p class="meta">App: FTP Server (package <code>com.bitty.ftpserver</code>)<br>
-Effective date: September 22, 2026　·　Last updated: September 22, 2026</p>
+<p class="meta">App: FTP Server (package <code>com.bittyferrari.ftpserver</code>)<br>
+Effective date: December 26, 2026　·　Last updated: December 26, 2026</p>
 
 <p class="lead"><strong>Short version:</strong> This app collects no data, uploads nothing, and shares nothing. All files and settings stay on your own device. The developer has no access to any of your data.</p>
 
 <h2>1. What this app does</h2>
 <p>FTP Server runs an FTP server on your Android device so that a computer or another device on the same local network (for example, the same Wi-Fi) can browse, download, upload, delete, and rename files you have chosen to make available. All connections go directly between your device and the other devices on your own network. Nothing passes through the developer's servers or any third party.</p>
+<p>While the server is running, the app announces its name and your phone model on the local network so other devices can find it automatically.</p>
+<p>The app also has a Wear OS watch version that shares files on the watch in the same way. By default it shares only a folder of its own, and it generates the connection password for you. This policy also applies to the watch version.</p>
 
 <h2>2. Data we collect</h2>
-<p><strong>None.</strong> The app does not collect, log, or transmit any personal data, including but not limited to:</p>
+<p><strong>None.</strong> The developer does not collect or receive any personal data, including but not limited to:</p>
 <ul>
   <li>Names, email addresses, phone numbers, or account information</li>
   <li>Device identifiers, advertising IDs, or IP addresses</li>
@@ -116,9 +122,10 @@ Effective date: September 22, 2026　·　Last updated: September 22, 2026</p>
   <li>Usage analytics or crash statistics</li>
 </ul>
 <p>The app contains no third-party analytics, advertising, or tracking SDKs.</p>
+<p>To let you see who is using the server, the connection log in the app shows the IP address of each connecting device, the time, and what it did. The log keeps up to 300 lines in memory only. It is never sent to the developer, and you can clear it at any time.</p>
 
 <h2>3. Where data is stored</h2>
-<p>Settings you configure in the app (port number, username, password, shared folder paths) are stored only in the app's private storage on your device. They never leave your device and the developer cannot read them. Uninstalling the app removes them.</p>
+<p>Settings you configure in the app (port number, usernames, passwords, shared folder paths, and the certificate created if you use FTPS) are stored only in the app's private storage on your device. They never leave your device and the developer cannot read them. Uninstalling the app removes them.</p>
 <p>Files you access over FTP already reside on your device. The app only provides access to them while you have explicitly started the server; it does not copy, upload, or back them up.</p>
 
 <h2>4. Permissions</h2>
@@ -128,13 +135,14 @@ Effective date: September 22, 2026　·　Last updated: September 22, 2026</p>
   <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>): to keep the server running while you switch to other apps, with a visible status notification.</li>
   <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>): to show the ongoing server notification so you can stop the server at any time.</li>
   <li><strong>Wake lock</strong> (<code>WAKE_LOCK</code>): to keep transfers from being interrupted when the device would otherwise sleep.</li>
+  <li><strong>Watch version only</strong> (<code>CHANGE_NETWORK_STATE</code>, <code>READ_MEDIA_AUDIO</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>): to turn on the watch's Wi-Fi connection. File permissions are requested only if you choose to share the whole watch storage.</li>
 </ul>
 
 <h2>5. Sharing and third parties</h2>
-<p>No data is shared, sold, or transmitted to any third party. The developer receives no data from this app.</p>
+<p>No data is shared, sold, or transmitted to any third party. The developer receives no data from this app. The optional donation link opens PayPal in your browser, where PayPal's privacy policy applies.</p>
 
 <h2>6. Security notice</h2>
-<p>FTP is a plaintext protocol: credentials and file contents are not encrypted in transit. We recommend that you use the app only on networks you trust, set a strong username and password instead of allowing anonymous access, stop the server when you are not using it, and never forward the FTP port from your router to the public internet. You are responsible for deciding which folders to share and on which networks to run the server.</p>
+<p>Plain FTP is not encrypted: credentials and file contents travel in clear text. On the phone you can turn on FTPS in the advanced settings to encrypt connections. FTPS is off by default and is not available on the watch. If you set it to optional, connections that don't use FTPS are still not encrypted. We recommend that you use the app only on networks you trust, set a strong username and password instead of allowing anonymous access, stop the server when you are not using it, and never forward the FTP port from your router to the public internet. You are responsible for deciding which folders to share and on which networks to run the server.</p>
 
 <h2>7. Children's privacy</h2>
 <p>This is a general-purpose file transfer utility. It is not directed at children under 13 and does not knowingly collect personal information from children — indeed, it collects no personal information from anyone.</p>

@@ -57,7 +57,7 @@
 
   <h1>Privacy Policy</h1>
   <p class="meta"><strong>FTP Client</strong> (Android app, package <code>com.bittyferrari.ftpclient</code>)<br>
-  Last updated: 25 September 2026 · Effective: 25 September 2026</p>
+  Last updated: 26 December 2026 · Effective: 26 December 2026</p>
 
   <p class="lede">FTP Client is an FTP / FTPS / SFTP file-transfer client. It connects only to the servers
   you choose. The developer does not operate any server for this app, and does not receive or have
@@ -65,8 +65,7 @@
 
   <div class="card">
     <strong>Summary:</strong> The only data that leaves your device is what you enter to connect
-    (host, username, password, paths) and the files you transfer, and it goes only to the server
-    you specify. Nothing is sent to the developer. No analytics, no advertising, no tracking,
+    (host, username, password, paths), the files you transfer or sync, and what you type in the SSH terminal, and it goes only to the server you specify. Nothing is sent to the developer. No analytics, no advertising, no tracking,
     no accounts, no third-party SDKs that phone home.
   </div>
 
@@ -97,21 +96,34 @@
   or to any third party, and it is removed when you uninstall the app or clear its data.</p>
   <ul>
     <li><strong>Site settings</strong> — server name, host address, port, protocol, username, and
-      (only if you enable “Remember password”) the password, plus options such as character encoding
-      and transfer mode. These are kept in the app's private storage (SharedPreferences).</li>
+      (only if you enable “Remember password”) the password and key passphrase, plus bookmarks and options such as character encoding and transfer mode. These are kept in the app's private storage (SharedPreferences).</li>
     <li><strong>SSH host keys</strong> — for SFTP connections, the server's host key fingerprint is
       remembered on first connect (trust on first use) so later connections can be verified.</li>
+    <li><strong>SSH private keys</strong> — if you choose a key file for SFTP, the app keeps a copy in its private
+      storage. The app does not add its own encryption to this copy.</li>
+    <li><strong>Sync jobs</strong> — the folders, site, schedule and last result of each sync job you set up.</li>
+    <li><strong>Temporary files</strong> — thumbnails, and remote files you open with another app. Opened files
+      are cleared about a day later, the next time you open one.</li>
     <li><strong>App preferences</strong> — such as the interface language and last-used folders.</li>
   </ul>
   <p>Credentials are stored in plain text in the app's private storage, in the same way desktop
-  clients such as FileZilla store their site manager. If you prefer not to keep them, turn off
-  “Remember password” or use Quick Connect.</p>
+  clients such as FileZilla store their site manager. If you prefer not to keep them, turn off “Remember password” or use Quick Connect.</p>
+  <p><strong>Backup files:</strong> if you export your sites, the app creates a file where you choose. It contains your
+  site settings, sync jobs and <strong>SSH private keys</strong>, and your passwords if you choose to include them. The
+  file is not encrypted, so keep it somewhere safe and delete it when you no longer need it.</p>
 
   <h2>3. Network connections</h2>
   <p>The app makes network connections <em>only</em> to the FTP / FTPS / SFTP servers whose addresses
   you enter yourself. Your credentials and files are sent to those servers so that the transfer can
   happen — that is the purpose of the app. The developer has no access to those servers or to
   anything sent over those connections.</p>
+  <p><strong>Scheduled sync:</strong> if you set up a sync job with a schedule, the app connects to the server and transfers
+  files in the background at the interval you choose, even when the app is not open. You can change or delete the job at
+  any time.</p>
+  <p><strong>SSH terminal:</strong> what you type and what the server sends back travel only between your phone and that
+  server. The app does not save terminal sessions.</p>
+  <p><strong>Other apps and links:</strong> when you open a file with another app, that app can read the file. The optional
+  donation link opens PayPal in your browser, where PayPal's privacy policy applies.</p>
   <p>Plain FTP is an unencrypted protocol: your username, password, and file contents travel in clear
   text and can be read by anyone on the network path. Use FTPS or SFTP outside a network you trust.
   How a server you connect to handles your data is governed by that server operator's own policy,
@@ -121,12 +133,9 @@
   <ul>
     <li><strong>Internet / network state</strong> — to connect to the servers you configure.</li>
     <li><strong>All files access (MANAGE_EXTERNAL_STORAGE) / storage</strong> — to let you browse your
-      phone's files, upload any file you pick, and save downloads to any folder you choose. Files are
-      read or written only for the transfers you start; they are never sent anywhere except to the
-      server you selected.</li>
-    <li><strong>Foreground service &amp; wake lock</strong> — to keep transfers running when the app is
-      in the background or the screen is off.</li>
-    <li><strong>Notifications</strong> — to show transfer progress and let you cancel transfers.</li>
+      phone's files, upload any file you pick, and save downloads to any folder you choose. Files are read or written only for the transfers you start and the sync jobs you set up; they are never sent anywhere except to the server you selected. If you turn on mirroring for a sync job, extra files in the destination folder are deleted.</li>
+    <li><strong>Foreground service &amp; wake lock</strong> — to keep transfers and sync jobs running when the app is in the background or the screen is off.</li>
+    <li><strong>Notifications</strong> — to show transfer progress and sync results, and let you cancel transfers.</li>
   </ul>
 
   <h2>5. Children</h2>
@@ -150,14 +159,13 @@
   <section class="lang-sep" lang="zh-Hant">
     <h1>隱私權政策</h1>
     <p class="meta"><strong>FTP Client</strong>（Android 應用程式，套件名稱 <code>com.bittyferrari.ftpclient</code>）<br>
-    最後更新：2026 年 9 月 25 日 · 生效日：2026 年 9 月 25 日</p>
+    最後更新：2026 年 12 月 26 日 · 生效日：2026 年 12 月 26 日</p>
 
     <p class="lede">FTP Client 是一款 FTP / FTPS / SFTP 檔案傳輸用戶端，只會連線到您自己指定的伺服器。
     開發者並未為本 App 架設任何伺服器，也不會接收或取得您的任何資料。</p>
 
     <div class="card">
-      <strong>重點：</strong>會離開您裝置的，只有您為了連線而輸入的資料（主機、帳號、密碼、路徑）
-      以及您傳輸的檔案，而且只會送到您自己指定的伺服器，不會傳給開發者。沒有分析追蹤、沒有廣告、
+      <strong>重點：</strong>會離開您裝置的，只有您為了連線而輸入的資料（主機、帳號、密碼、路徑）、您傳輸或同步的檔案，以及您在 SSH 終端機輸入的內容，而且只會送到您自己指定的伺服器，不會傳給開發者。沒有分析追蹤、沒有廣告、
       沒有帳號系統，也沒有會回傳資料的第三方 SDK。
     </div>
 
@@ -180,19 +188,28 @@
     <h2>二、儲存在您裝置上的資料</h2>
     <p>以下資料僅儲存在您的手機本機，不會上傳給開發者或任何第三方；解除安裝或清除 App 資料後即一併移除。</p>
     <ul>
-      <li><strong>站台設定</strong>：站台名稱、主機位址、連接埠、協定、使用者名稱，以及（僅在您勾選
-        「記住密碼」時）密碼，另有編碼、傳輸模式等選項。這些資料存放於 App 的私有儲存空間
+      <li><strong>站台設定</strong>：站台名稱、主機位址、連接埠、協定、使用者名稱，以及（僅在您勾選「記住密碼」時）密碼與私鑰密語，另有書籤、編碼、傳輸模式等選項。這些資料存放於 App 的私有儲存空間
         （SharedPreferences）。</li>
       <li><strong>SSH host key</strong>：使用 SFTP 時，第一次連線會記下伺服器的 host key 指紋
         （TOFU，首次信任），供之後連線比對驗證。</li>
+      <li><strong>SSH 私鑰</strong>：若您為 SFTP 選擇私鑰檔，App 會在私有儲存空間保存一份副本，App 不會另外加密這份副本。</li>
+      <li><strong>同步工作</strong>：您設定的每個同步工作的資料夾、站台、排程與上次結果。</li>
+      <li><strong>暫存檔</strong>：縮圖，以及您用其他 App 開啟的遠端檔案。開啟過的檔案約一天後，會在您下次開啟檔案時清除。</li>
       <li><strong>App 偏好設定</strong>：例如介面語言、最近使用的目錄。</li>
     </ul>
     <p>帳號密碼以明文儲存在 App 私有空間，做法與 FileZilla 等桌面用戶端的站台管理員相同。
     若不希望留存，請關閉「記住密碼」或改用「快速連線」。</p>
+    <p><strong>備份檔：</strong>匯出站台時，App 會在您選擇的位置建立一個檔案，內容包含站台設定、同步工作與
+    <strong>SSH 私鑰</strong>；若您選擇包含密碼，也會包含密碼。這個檔案沒有加密，請妥善保管，不需要時請刪除。</p>
 
     <h2>三、網路連線</h2>
     <p>本 App <em>只會</em>連線到您自己輸入位址的 FTP / FTPS / SFTP 伺服器。您的帳密與檔案會傳送至
     這些伺服器以完成傳輸，這正是本 App 的用途。開發者無法存取這些伺服器，也無法取得這些連線上的任何內容。</p>
+    <p><strong>排程同步：</strong>若您設定了有排程的同步工作，App 會依您選擇的間隔在背景連線到伺服器並傳輸檔案，
+    即使 App 沒有開啟也會執行。您可以隨時修改或刪除同步工作。</p>
+    <p><strong>SSH 終端機：</strong>您輸入的內容與伺服器的回應，只會在您的手機和該伺服器之間傳送。App 不會儲存終端機的內容。</p>
+    <p><strong>其他 App 與連結：</strong>您用其他 App 開啟檔案時，該 App 可以讀取這個檔案。選用的贊助連結會在瀏覽器開啟
+    PayPal，並適用 PayPal 的隱私權政策。</p>
     <p>純 FTP 為未加密協定，帳號、密碼與檔案內容以明文傳輸，網路路徑上的任何人都可能讀取。
     在不信任的網路環境請改用 FTPS 或 SFTP。您所連線的伺服器如何處理您的資料，依該伺服器管理者的
     政策而定，不在本政策範圍內。</p>
@@ -201,10 +218,9 @@
     <ul>
       <li><strong>網際網路／網路狀態</strong>：連線到您設定的伺服器。</li>
       <li><strong>所有檔案存取權（MANAGE_EXTERNAL_STORAGE）／儲存空間</strong>：讓您瀏覽手機檔案、
-        上傳您選擇的檔案，並將下載內容存到您指定的任意資料夾。檔案僅在您發起的傳輸中被讀寫，
-        除了您選定的伺服器外不會送往任何地方。</li>
-      <li><strong>前景服務與喚醒鎖定</strong>：讓傳輸在切換到背景或關閉螢幕時仍可繼續。</li>
-      <li><strong>通知</strong>：顯示傳輸進度並提供取消操作。</li>
+        上傳您選擇的檔案，並將下載內容存到您指定的任意資料夾。檔案僅在您發起的傳輸和您設定的同步工作中被讀寫，除了您選定的伺服器外不會送往任何地方。若您為同步工作開啟鏡像，目的地資料夾中多出來的檔案會被刪除。</li>
+      <li><strong>前景服務與喚醒鎖定</strong>：讓傳輸與同步在切換到背景或關閉螢幕時仍可繼續。</li>
+      <li><strong>通知</strong>：顯示傳輸進度與同步結果，並提供取消操作。</li>
     </ul>
 
     <h2>五、兒童</h2>

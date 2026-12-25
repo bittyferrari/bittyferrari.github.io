@@ -48,17 +48,17 @@
 <h1>Privacy Policy — SlideShow<br><span class="zh">隱私權政策 — SlideShow</span></h1>
 
 <p class="meta">
-  <strong>Effective date / 生效日期:</strong> August 13, 2026<br>
-  <strong>Last updated / 最後更新:</strong> August 13, 2026<br>
+  <strong>Effective date / 生效日期:</strong> December 26, 2026<br>
+  <strong>Last updated / 最後更新:</strong> December 26, 2026<br>
   <strong>App / 應用程式:</strong> SlideShow (<code>com.bittyferrari.slideshow</code>)<br>
   <strong>Developer / 開發者:</strong> Bitty Ferrari
 </p>
 
 <div class="callout">
-  <strong>Short version:</strong> SlideShow collects nothing. It has no internet
-  permission, no analytics, no ads, and no accounts. Everything stays on your device.<br>
-  <span class="zh"><strong>簡短版本:</strong>SlideShow 不收集任何資料。沒有網路權限、
-  沒有分析工具、沒有廣告、也不需要帳號,所有資料都留在你的裝置上。</span>
+  <strong>Short version:</strong> SlideShow collects nothing. No analytics, no ads, no
+  accounts. The network is used only to read pictures from a NAS <em>you</em> add.<br>
+  <span class="zh"><strong>簡短版本:</strong>SlideShow 不收集任何資料。沒有分析工具、
+  沒有廣告、也不需要帳號。網路只用來讀取你自己加入的 NAS 上的照片。</span>
 </div>
 
 <h2>1. Information We Collect / 我們收集的資料</h2>
@@ -96,23 +96,36 @@
 
 <h2>3. Data Stored on Your Device / 儲存於裝置上的資料</h2>
 <p>
-  SlideShow saves only your own preferences locally (selected folder URI, slideshow
-  interval, transition effect, sort order, shuffle/loop settings, scale mode, last
-  viewed image, and language choice), plus a temporary image cache used to make
-  playback smooth. This data never leaves your device and is removed when you clear
+  SlideShow saves only your own preferences locally (selected folders, NAS addresses
+  and logins — the password encrypted with a key kept in the Android Keystore —,
+  slideshow and play-mode settings, favorites, schedule, music folder, last viewed
+  image, and language choice), plus a temporary image cache used to make playback
+  smooth. This data never leaves your device and is removed when you clear
   the app's data or uninstall the app.
 </p>
 <p class="zh">
-  App 只會在本機儲存你的設定(資料夾位置、播放間隔、轉場、排序、隨機/循環、縮放模式、
-  上次觀看位置、語言)以及暫存的圖片快取。這些資料不會離開裝置,解除安裝或清除資料後即消失。
+  App 只會在本機儲存你的設定(資料夾位置、NAS 位址與帳號〔密碼以 Android Keystore
+  中的金鑰加密〕、播放與模式設定、我的最愛、排程、音樂資料夾、上次觀看位置、語言)
+  以及暫存的圖片快取。這些資料不會離開裝置,解除安裝或清除資料後即消失。
 </p>
 
 <h2>4. Internet and Network Use / 網路使用</h2>
 <p>
-  The app does not declare the <code>INTERNET</code> permission, so it is technically
-  incapable of sending any data off your device.
+  The app declares the <code>INTERNET</code> permission for one purpose only: reading
+  pictures from network shares (SMB or WebDAV) that you add yourself. It connects only
+  to the addresses you enter, only downloads pictures, and never uploads or sends any
+  data anywhere else. If you add no network source, the app makes no network connections.
 </p>
-<p class="zh">App 未宣告 <code>INTERNET</code> 權限,因此在技術上無法將任何資料傳出裝置。</p>
+<p class="zh">App 宣告 <code>INTERNET</code> 權限只有一個用途:讀取你自行加入的網路共用資料夾
+(SMB 或 WebDAV)上的照片。它只會連到你輸入的位址、只下載照片,不會上傳或傳送任何資料到其他地方。
+沒有加入網路來源時,App 不會建立任何網路連線。</p>
+<p>
+  Other permissions are used only for scheduled playback: exact alarms and running at
+  startup (to start and stop at the times you set), notifications, and display over other
+  apps (to bring the slideshow to the front when it starts by itself).
+</p>
+<p class="zh">其他權限只用於排程播放:精確鬧鐘與開機啟動(依你設定的時間開始和停止)、通知,
+以及顯示在其他應用程式上層(自動開始時把幻燈片帶到最前面)。</p>
 
 <h2>5. Third-Party Services / 第三方服務</h2>
 <p>
@@ -124,6 +137,13 @@
   App 不包含任何第三方分析、廣告、追蹤或當機回報 SDK,也不會與任何第三方分享資料。
   透過 Google Play 下載安裝時,適用 Google 自身的隱私權政策。
 </p>
+<p>
+  If Android backup is turned on, Android may include the app's settings in your own
+  Google account backup. The optional donation link opens PayPal in your browser, where
+  PayPal's privacy policy applies. We receive no data from either.
+</p>
+<p class="zh">如果你開啟了 Android 備份,系統可能會把 App 的設定備份到你自己的 Google 帳號。
+選用的贊助連結會在瀏覽器開啟 PayPal,並適用 PayPal 的隱私權政策。我們不會從這兩者取得任何資料。</p>
 
 <h2>6. Children's Privacy / 兒童隱私</h2>
 <p>

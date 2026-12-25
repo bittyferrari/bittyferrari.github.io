@@ -29,7 +29,7 @@
 <body>
 <main>
 <h1>好眠聲音 SleepNoise</h1>
-<p class="meta">隱私權政策 Privacy Policy ・ 生效日期 Effective date: 2026-11-30</p>
+<p class="meta">隱私權政策 Privacy Policy ・ 生效日期 Effective date: 2026-12-26</p>
 <nav><a href="#zh">繁體中文</a> ・ <a href="#en">English</a></nav>
 
 <section id="zh" lang="zh-Hant">
@@ -45,8 +45,11 @@
 </ul>
 
 <h2>只存在你手機上的設定</h2>
-<p>為了記住你上次的使用狀態，本 App 會把以下設定儲存在手機本機（Android SharedPreferences）：選擇的聲音與音量、定時時間、App 語言，以及朗讀設定（語言、音色、語速、停頓等）。這些資料不會離開你的裝置，解除安裝本 App 或清除 App 資料時會一併刪除。</p>
+<p>為了記住你上次的使用狀態，本 App 會把以下設定儲存在手機本機（Android SharedPreferences）：選擇的聲音與音量、你儲存的聲音組合、定時時間、App 語言，以及朗讀設定（語言、音色、語速、停頓等）。這些資料不會離開你的裝置，解除安裝本 App 或清除 App 資料時會一併刪除。</p>
 <p>若你在手機上開啟了 Android 的系統備份功能，Android 可能會依 Google 的設定把上述 App 設定備份到你自己的 Google 帳戶。這項備份由 Android／Google 處理，開發者無法存取。</p>
+
+<h2>搖一搖延長定時</h2>
+<p>「搖一搖延長」預設開啟，你可以在設定中關閉。開啟時，本 App 會在定時倒數期間讀取手機的加速度計，判斷你是否搖晃手機。讀數只會即時使用，不會儲存，也不會傳送到任何地方。</p>
 
 <h2>文字轉語音（人聲陪睡頻道）</h2>
 <p>人聲頻道是透過你手機上已安裝的文字轉語音（TTS）引擎朗讀 App 內建的文章，文章內容都是預先寫好、與你無關的虛構文字。某些 TTS 引擎提供的「需網路」音色，可能會由該引擎（例如 Google 語音服務）連線處理語音；這部分由該 TTS 引擎依其自身的隱私權政策處理，本 App 本身不會傳送任何資料。若不希望連網，請選擇標示「離線」的音色。</p>
@@ -56,6 +59,8 @@
   <li><strong>前景服務／媒體播放</strong>（FOREGROUND_SERVICE、FOREGROUND_SERVICE_MEDIA_PLAYBACK）：讓聲音在關閉螢幕或切到其他 App 時繼續播放。</li>
   <li><strong>通知</strong>（POST_NOTIFICATIONS）：在通知列顯示播放狀態，讓你暫停或停止。</li>
   <li><strong>防止休眠</strong>（WAKE_LOCK）：朗讀時讓手機在句子之間的停頓不會睡著，暫停或停止時就會釋放。</li>
+  <li><strong>震動</strong>（VIBRATE）：搖一搖延長定時成功時，用震動提示你。</li>
+  <li><strong>調整音訊設定</strong>（MODIFY_AUDIO_SETTINGS）：用於調整聲音播放。</li>
 </ul>
 
 <h2>外部連結</h2>
@@ -84,8 +89,11 @@
 </ul>
 
 <h2>Settings stored only on your device</h2>
-<p>To remember how you last used it, the App stores the following settings locally on your device (Android SharedPreferences): selected sounds and volumes, the sleep timer, the app language, and reading settings (language, voice, speed, pauses, etc.). This data never leaves your device and is deleted when you uninstall the App or clear its data.</p>
+<p>To remember how you last used it, the App stores the following settings locally on your device (Android SharedPreferences): selected sounds and volumes, sound mixes you save, the sleep timer, the app language, and reading settings (language, voice, speed, pauses, etc.). This data never leaves your device and is deleted when you uninstall the App or clear its data.</p>
 <p>If Android system backup is turned on, Android may back up these app settings to your own Google account according to your Google settings. That backup is handled by Android/Google, and the developer has no access to it.</p>
+
+<h2>Shake to extend the timer</h2>
+<p>Shake to extend is on by default, and you can turn it off in settings. When it is on, the App reads your phone's accelerometer while the sleep timer is counting down, to tell when you shake the phone. The readings are used only in the moment. They are not saved or sent anywhere.</p>
 
 <h2>Text-to-speech (talk channels)</h2>
 <p>Talk channels read the App’s built-in articles aloud using the text-to-speech (TTS) engine installed on your device. The articles are pre-written fictional text and contain nothing about you. Some TTS engines offer voices that require a network connection (for example, Google’s speech services); those are handled by that TTS engine under its own privacy policy, and the App itself sends no data. Choose a voice marked “offline” if you prefer no network use.</p>
@@ -95,6 +103,8 @@
   <li><strong>Foreground service / media playback</strong> (FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK): keeps sounds playing when the screen is off or you switch apps.</li>
   <li><strong>Notifications</strong> (POST_NOTIFICATIONS): shows playback status in the notification shade so you can pause or stop.</li>
   <li><strong>Wake lock</strong> (WAKE_LOCK): keeps the device awake during the pauses between sentences while reading; released when paused or stopped.</li>
+  <li><strong>Vibration</strong> (VIBRATE): lets you feel that shaking the phone extended the timer.</li>
+  <li><strong>Audio settings</strong> (MODIFY_AUDIO_SETTINGS): used to adjust sound playback.</li>
 </ul>
 
 <h2>External links</h2>

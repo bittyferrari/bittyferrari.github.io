@@ -25,7 +25,7 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: October 5, 2026</p>
+  <p class="updated">Last updated: December 26, 2026</p>
   <p class="app-id">Application: <strong>Bluetooth Keyboard &amp; Mouse</strong> (<code>com.bittyferrari.bluetooth_combo</code>)</p>
 
   <p>This Privacy Policy describes how the <strong>Bluetooth Keyboard &amp; Mouse</strong> application ("the App", "we", "us") handles your information. By using the App, you agree to the practices described below.</p>
@@ -35,10 +35,12 @@
   <p>The App contains no advertising and integrates no third-party SDKs for advertising, analytics, or tracking. It does not request internet access, so it cannot send any information off your device over the network.</p>
 
   <h2>2. Bluetooth Usage</h2>
-  <p>The App turns your Android device into a Bluetooth HID (Human Interface Device) keyboard and mouse for another device, such as a computer, TV, or tablet. Bluetooth is used solely to advertise the App as a keyboard/mouse, to pair with the device you choose, and to send input events to it. All pairing and communication happens locally between your own devices. No data from these connections is recorded, stored, or sent to us or to any third party.</p>
+  <p>The App turns your Android device into a Bluetooth HID (Human Interface Device) keyboard and mouse for another device, such as a computer, TV, or tablet. Bluetooth is used solely to advertise the App as a keyboard/mouse, to pair with the device you choose, and to send input events to it. All pairing and communication happens locally between your own devices. The App remembers the Bluetooth address of the last device you connected to, and of devices you assign to a quick-switch slot, so it can reconnect. These addresses stay on your phone. No data from these connections is sent to us or to any third party.</p>
 
   <h2>3. Keystrokes and Pointer Input</h2>
   <p>Keys you press and touchpad gestures you make in the App are converted into standard HID reports and sent over the Bluetooth connection to the device you paired with, in real time. The App does <strong>not</strong> log, save, cache, or upload your keystrokes, typed text, clipboard contents, or pointer movements. Nothing you type is retained after it has been delivered to the connected device.</p>
+  <p>The exception is text you choose to save yourself. If you create a custom shortcut or macro that types text, that text is stored in the App's settings until you remove it. Please do not put passwords or other sensitive text in a macro.</p>
+  <p>If you turn on the air mouse, the App reads your phone's gyroscope to move the pointer. The readings are used in real time and are not saved.</p>
   <p>The App is a standalone application, not an Android input method (IME); it does not read or intercept input in other apps on your phone.</p>
 
   <h2>4. Permissions</h2>
@@ -47,10 +49,11 @@
     <li><code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_ADVERTISE</code> (and, on older Android versions, <code>BLUETOOTH</code> / <code>BLUETOOTH_ADMIN</code>) &mdash; to advertise as a keyboard/mouse, pair with, and send input to the device you select. These are used exclusively for the App's core functionality and never for tracking or data collection.</li>
     <li><code>VIBRATE</code> &mdash; to provide optional haptic feedback when you press keys or use the touchpad.</li>
   </ul>
-  <p>App settings (such as your preferred mode, layout and touchpad height) are stored only in the App's local storage on your device and are removed when the App is uninstalled.</p>
+  <p>App settings (such as your preferred mode, layout, touchpad height, custom shortcuts and custom keyboards) are stored in the App's local storage on your device and are removed when the App is uninstalled. If Android backup is turned on, Android may include them in your own Google account backup, which we cannot access.</p>
+  <p>You can export your settings to a file in a location you choose. The file includes your custom shortcuts and any text saved in macros, and it is not encrypted. It does not include the Bluetooth addresses of your devices.</p>
 
   <h2>5. Third-Party Services</h2>
-  <p>The App does not display ads and does not include any third-party services, advertising networks, analytics, or crash-reporting SDKs. No information is shared with any third party.</p>
+  <p>The App does not display ads and does not include any third-party services, advertising networks, analytics, or crash-reporting SDKs. No information is shared with any third party. The optional donation link opens PayPal in your browser, where PayPal's privacy policy applies.</p>
 
   <h2>6. Children's Privacy</h2>
   <p>The App is not directed to children under the age of 13, and we do not knowingly collect any personal information from children. The App collects no personal information from anyone, including children. If you believe a child has provided information through the App, please contact us and we will take appropriate action.</p>
